@@ -1050,7 +1050,7 @@ const PPUI={zh:{mode:"開啟 PRO 模式",modeHint:"學員頁會多一個「Pro�
 function pp(){return PPUI[lang]||PPUI.zh}
 const proUrl=s=>/^https:\/\/[^\s"'<>]+$/.test(String(s&&s.proPlan||""))?s.proPlan:"";
 const proBadge=s=>proUrl(s)?`<span class="pro-badge" aria-label="Pro">PRO</span>`:"";
-function proPlanCard(s){const u=pp(),url=proUrl(s)+(proUrl(s).includes("?")?"&":"?")+"a="+encodeURIComponent(s.id);
+function proPlanCard(s){const u=pp(),url=proUrl(s)+(proUrl(s).includes("?")?"&":"?")+"a="+encodeURIComponent(s.id)+(canEdit?"#pf="+encodeURIComponent(JSON.stringify({n:s.name||"",m:s.email||""})):"");
   return `<section class="card pp-card" id="c-pp"><span class="pro-badge pp-big">PRO</span><h2>${u.title}</h2><p style="margin:0">${u.desc}</p>
     <a class="btn-link primary pp-open" href="${esc(url)}" target="_blank" rel="noopener">${u.open} ↗</a><p class="muted" style="margin:0;font-size:13px">${canEdit?u.coachHint:u.hint}</p></section>`}
 // ===== 分頁 =====
