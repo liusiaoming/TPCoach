@@ -1201,7 +1201,7 @@ function render(){
      +(proUrl(s)?panelHtml("pro",proPlanCard(s)):"")
      +panelHtml("lesson",infoCard(s)+practiceCard(s),recCard(s)+rowsCard(s))
      +panelHtml("play",playForm(s),playCard(s))
-     +panelHtml("prog",curveCard(s)+duprCard(),skillsEditor(s))
+     +panelHtml("prog",curveCard(s),skillsEditor(s)+duprCard())
      +panelHtml("msg",`<section class="card" aria-label="${T.msgTitle}"><h2>${T.msgTitle}</h2>${msgBlock(s)}</section>`)
     :panelHtml("ov",nextCard(s),skillsCard(s))
      +(proUrl(s)?panelHtml("pro",proPlanCard(s)):"")
