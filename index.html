@@ -1042,17 +1042,17 @@ function playBind(s){
 // ===== Pro Plan 入口 =====
 const PRO_PLAN_URL="https://liusiaoming.github.io/proplan/";
 const PPUI={zh:{mode:"開啟 PRO 模式",modeHint:"學員頁會多一個「Pro」分頁，可直接進入 Pro Plan",tab:"Pro",link:"Pro Plan 連結（Pro 學員才填）",linkPh:"https://…/proplan/",bad:"請填 https:// 開頭的網址",title:"Pro Plan 職業培訓計畫",
-  desc:"12 個月的備賽路線：每月階段、每週課表、技術重點、DUPR 目標和比賽行程。",open:"開啟 Pro Plan",hint:"第一次開啟時，請用登入 TPCoach 的同一個 Google 帳號登入。"},
+  desc:"12 個月的備賽路線：每月階段、每週課表、技術重點、DUPR 目標和比賽行程。",open:"開啟 Pro Plan",coachHint:"每位 PRO 學員有自己的計畫。第一次開啟時會請你填目前 DUPR、各項技能評比和需要加強的地方。",hint:"第一次開啟時，請用登入 TPCoach 的同一個 Google 帳號登入。"},
  en:{mode:"Turn on PRO mode",modeHint:"Adds a Pro tab that opens the Pro Plan",tab:"Pro",link:"Pro Plan link (Pro students only)",linkPh:"https://…/proplan/",bad:"Use a link that starts with https://",title:"Pro Plan",
-  desc:"A 12-month competition roadmap: monthly phases, weekly schedule, skill focus, DUPR goals and tournaments.",open:"Open Pro Plan",hint:"The first time, sign in with the same Google account you use for TPCoach."},
+  desc:"A 12-month competition roadmap: monthly phases, weekly schedule, skill focus, DUPR goals and tournaments.",open:"Open Pro Plan",coachHint:"Each PRO student gets their own plan. The first time, you'll enter their current DUPR, skill ratings and what needs work.",hint:"The first time, sign in with the same Google account you use for TPCoach."},
  ja:{mode:"PRO モードをオン",modeHint:"生徒ページに「Pro」タブが追加され、Pro Plan を開けます",tab:"Pro",link:"Pro Plan リンク（Pro 生徒のみ）",linkPh:"https://…/proplan/",bad:"https:// で始まるリンクを入力してください",title:"Pro Plan 育成プラン",
-  desc:"12か月の試合ロードマップ：月ごとのフェーズ、週間メニュー、技術ポイント、DUPR 目標と大会予定。",open:"Pro Plan を開く",hint:"初回は TPCoach と同じ Google アカウントでログインしてください。"}};
+  desc:"12か月の試合ロードマップ：月ごとのフェーズ、週間メニュー、技術ポイント、DUPR 目標と大会予定。",open:"Pro Plan を開く",coachHint:"PRO 生徒ごとに専用プランがあります。初回は現在の DUPR、各スキルの評価、強化ポイントを入力します。",hint:"初回は TPCoach と同じ Google アカウントでログインしてください。"}};
 function pp(){return PPUI[lang]||PPUI.zh}
 const proUrl=s=>/^https:\/\/[^\s"'<>]+$/.test(String(s&&s.proPlan||""))?s.proPlan:"";
 const proBadge=s=>proUrl(s)?`<span class="pro-badge" aria-label="Pro">PRO</span>`:"";
-function proPlanCard(s){const u=pp(),url=proUrl(s);
+function proPlanCard(s){const u=pp(),url=proUrl(s)+(proUrl(s).includes("?")?"&":"?")+"a="+encodeURIComponent(s.id);
   return `<section class="card pp-card" id="c-pp"><span class="pro-badge pp-big">PRO</span><h2>${u.title}</h2><p style="margin:0">${u.desc}</p>
-    <a class="btn-link primary pp-open" href="${esc(url)}" target="_blank" rel="noopener">${u.open} ↗</a><p class="muted" style="margin:0;font-size:13px">${u.hint}</p></section>`}
+    <a class="btn-link primary pp-open" href="${esc(url)}" target="_blank" rel="noopener">${u.open} ↗</a><p class="muted" style="margin:0;font-size:13px">${canEdit?u.coachHint:u.hint}</p></section>`}
 // ===== 分頁 =====
 const TABS=[["ov",["總覽","Overview","概要"]],["pro",["Pro","Pro","Pro"]],["lesson",["上課","Lessons","レッスン"]],["play",["球敘","Open Play","試合"]],["prog",["進步","Progress","成長"]],["msg",["留言","Messages","メッセージ"]]];
 let curTab="ov",tabFor=null;
