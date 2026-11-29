@@ -47,6 +47,10 @@ img{max-width:100%}
 .play-lost .chips{margin:0}
 .chip[aria-pressed="true"]{border-color:var(--warn);color:var(--warn);font-weight:700}
 .pro-badge{display:inline-block;background:var(--court);color:var(--bg);font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:4px;line-height:1.5}
+.pro-toggle{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.pro-toggle input{width:22px;height:22px;min-height:0;margin-top:2px;accent-color:var(--court);flex:none}
+.pro-toggle span{display:flex;flex-direction:column;gap:2px}
+.pro-toggle .muted{font-size:13px}
 .pp-card{display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:640px}
 .pp-big{font-size:14px;margin:0;vertical-align:0}
 .btn-link.primary{background:var(--court);color:var(--bg);border-color:var(--court)}
@@ -1036,11 +1040,12 @@ function playBind(s){
     if(await save(s.id,{prep})){flash("m-play-prep",u.added);const pi=document.getElementById("i-prep");if(pi&&!dirty.has("i-prep"))pi.value=prep.join("\n")}});
 }
 // ===== Pro Plan 入口 =====
-const PPUI={zh:{tab:"Pro",link:"Pro Plan 連結（Pro 學員才填）",linkPh:"https://…/proplan/",bad:"請填 https:// 開頭的網址",title:"Pro Plan 職業培訓計畫",
+const PRO_PLAN_URL="https://liusiaoming.github.io/proplan/";
+const PPUI={zh:{mode:"開啟 PRO 模式",modeHint:"學員頁會多一個「Pro」分頁，可直接進入 Pro Plan",tab:"Pro",link:"Pro Plan 連結（Pro 學員才填）",linkPh:"https://…/proplan/",bad:"請填 https:// 開頭的網址",title:"Pro Plan 職業培訓計畫",
   desc:"12 個月的備賽路線：每月階段、每週課表、技術重點、DUPR 目標和比賽行程。",open:"開啟 Pro Plan",hint:"第一次開啟時，請用登入 TPCoach 的同一個 Google 帳號登入。"},
- en:{tab:"Pro",link:"Pro Plan link (Pro students only)",linkPh:"https://…/proplan/",bad:"Use a link that starts with https://",title:"Pro Plan",
+ en:{mode:"Turn on PRO mode",modeHint:"Adds a Pro tab that opens the Pro Plan",tab:"Pro",link:"Pro Plan link (Pro students only)",linkPh:"https://…/proplan/",bad:"Use a link that starts with https://",title:"Pro Plan",
   desc:"A 12-month competition roadmap: monthly phases, weekly schedule, skill focus, DUPR goals and tournaments.",open:"Open Pro Plan",hint:"The first time, sign in with the same Google account you use for TPCoach."},
- ja:{tab:"Pro",link:"Pro Plan リンク（Pro 生徒のみ）",linkPh:"https://…/proplan/",bad:"https:// で始まるリンクを入力してください",title:"Pro Plan 育成プラン",
+ ja:{mode:"PRO モードをオン",modeHint:"生徒ページに「Pro」タブが追加され、Pro Plan を開けます",tab:"Pro",link:"Pro Plan リンク（Pro 生徒のみ）",linkPh:"https://…/proplan/",bad:"https:// で始まるリンクを入力してください",title:"Pro Plan 育成プラン",
   desc:"12か月の試合ロードマップ：月ごとのフェーズ、週間メニュー、技術ポイント、DUPR 目標と大会予定。",open:"Pro Plan を開く",hint:"初回は TPCoach と同じ Google アカウントでログインしてください。"}};
 function pp(){return PPUI[lang]||PPUI.zh}
 const proUrl=s=>/^https:\/\/[^\s"'<>]+$/.test(String(s&&s.proPlan||""))?s.proPlan:"";
@@ -1096,7 +1101,7 @@ function basicCard(s){
       ${s.email?"":`<p class="muted warn-t" style="margin:0;grid-column:1/-1">${T.notBound}</p>`}
       ${inviteHtml(s)}
       ${isAdmin&&coachDir.length?`<label class="field">${mc().coachOf}<select id="i-coach">${[ownerEmail(),...coachDir.map(c=>c.email)].map(e=>`<option value="${esc(e)}" ${e===coachOfStu(s)?"selected":""}>${esc(coachName(e))}</option>`).join("")}</select></label>`:""}
-      <label class="field" style="grid-column:1/-1">${pp().link}<input id="i-proplan" type="url" inputmode="url" autocomplete="off" value="${esc(s.proPlan||"")}" placeholder="${pp().linkPh}"></label>
+      <label class="pro-toggle" style="grid-column:1/-1"><input type="checkbox" id="i-pro" ${proUrl(s)?"checked":""}><span><b>${pp().mode}</b><span class="muted">${pp().modeHint}</span></span></label>
       <label class="field">${T.genderF}<select id="i-gender"><option value="">${T.unsetG}</option><option value="m" ${s.gender==="m"?"selected":""}>${T.male}</option><option value="f" ${s.gender==="f"?"selected":""}>${T.female}</option></select></label>
       <div class="actions" style="grid-column:1/-1"><button class="primary" type="submit">${T.save}</button><span class="msg" id="m-basic"></span></div>
     </form>
@@ -1312,7 +1317,7 @@ function bind(){
     const em=val("i-email").trim().toLowerCase();
     if(em&&!EMAIL_RE.test(em)){flash("m-basic",T.emailBad);return}
     if(em&&students.some(x=>x.id!==s.id&&(x.email||"")===em)){flash("m-basic",T.emailUsed);return}
-    const pl=val("i-proplan").trim();if(pl&&!/^https:\/\/[^\s"'<>]+$/.test(pl)){flash("m-basic",pp().bad);return}
+    const pl=document.getElementById("i-pro")?.checked?PRO_PLAN_URL:"";
     const d={name:val("i-name").trim()||T.newName,email:em,gender:val("i-gender"),proPlan:pl.slice(0,300)};if(isAdmin&&document.getElementById("i-coach"))d.coach=val("i-coach");
     const isNew=!!em&&em!==String(s.email||"").toLowerCase();if(isNew)d.joinedAt="";
     if(await save(s.id,d)){clean(fBasic);flash("m-basic",T.saved);
