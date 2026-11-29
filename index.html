@@ -46,6 +46,11 @@ img{max-width:100%}
 .play-lost legend{padding:0;margin-bottom:4px}
 .play-lost .chips{margin:0}
 .chip[aria-pressed="true"]{border-color:var(--warn);color:var(--warn);font-weight:700}
+.pro-badge{display:inline-block;background:var(--court);color:var(--bg);font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:4px;line-height:1.5}
+.pp-card{display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:640px}
+.pp-big{font-size:14px;margin:0;vertical-align:0}
+.btn-link.primary{background:var(--court);color:var(--bg);border-color:var(--court)}
+.pp-open{font-size:17px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none}
 .coach-in{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;display:flex;flex-direction:column;gap:8px}
 .sk-head{grid-column:1/-1;margin:0;font-size:17px;font-weight:800;color:var(--ink);border-left:4px solid var(--court);padding-left:10px;line-height:1.3}
 .sk-block+.sk-block{border-top:1px solid var(--line);padding-top:14px}
@@ -1030,11 +1035,24 @@ function playBind(s){
     const prep=[...(s.prep||[])];add.forEach(a=>{if(!prep.includes(a))prep.push(a)});
     if(await save(s.id,{prep})){flash("m-play-prep",u.added);const pi=document.getElementById("i-prep");if(pi&&!dirty.has("i-prep"))pi.value=prep.join("\n")}});
 }
+// ===== Pro Plan 入口 =====
+const PPUI={zh:{tab:"Pro",link:"Pro Plan 連結（Pro 學員才填）",linkPh:"https://…/proplan/",bad:"請填 https:// 開頭的網址",title:"Pro Plan 職業培訓計畫",
+  desc:"12 個月的備賽路線：每月階段、每週課表、技術重點、DUPR 目標和比賽行程。",open:"開啟 Pro Plan",hint:"第一次開啟時，請用登入 TPCoach 的同一個 Google 帳號登入。"},
+ en:{tab:"Pro",link:"Pro Plan link (Pro students only)",linkPh:"https://…/proplan/",bad:"Use a link that starts with https://",title:"Pro Plan",
+  desc:"A 12-month competition roadmap: monthly phases, weekly schedule, skill focus, DUPR goals and tournaments.",open:"Open Pro Plan",hint:"The first time, sign in with the same Google account you use for TPCoach."},
+ ja:{tab:"Pro",link:"Pro Plan リンク（Pro 生徒のみ）",linkPh:"https://…/proplan/",bad:"https:// で始まるリンクを入力してください",title:"Pro Plan 育成プラン",
+  desc:"12か月の試合ロードマップ：月ごとのフェーズ、週間メニュー、技術ポイント、DUPR 目標と大会予定。",open:"Pro Plan を開く",hint:"初回は TPCoach と同じ Google アカウントでログインしてください。"}};
+function pp(){return PPUI[lang]||PPUI.zh}
+const proUrl=s=>/^https:\/\/[^\s"'<>]+$/.test(String(s&&s.proPlan||""))?s.proPlan:"";
+const proBadge=s=>proUrl(s)?`<span class="pro-badge" aria-label="Pro">PRO</span>`:"";
+function proPlanCard(s){const u=pp(),url=proUrl(s);
+  return `<section class="card pp-card" id="c-pp"><span class="pro-badge pp-big">PRO</span><h2>${u.title}</h2><p style="margin:0">${u.desc}</p>
+    <a class="btn-link primary pp-open" href="${esc(url)}" target="_blank" rel="noopener">${u.open} ↗</a><p class="muted" style="margin:0;font-size:13px">${u.hint}</p></section>`}
 // ===== 分頁 =====
-const TABS=[["ov",["總覽","Overview","概要"]],["lesson",["上課","Lessons","レッスン"]],["play",["球敘","Open Play","試合"]],["prog",["進步","Progress","成長"]],["msg",["留言","Messages","メッセージ"]]];
+const TABS=[["ov",["總覽","Overview","概要"]],["pro",["Pro","Pro","Pro"]],["lesson",["上課","Lessons","レッスン"]],["play",["球敘","Open Play","試合"]],["prog",["進步","Progress","成長"]],["msg",["留言","Messages","メッセージ"]]];
 let curTab="ov",tabFor=null;
 function tabsHtml(s){const unread=canEdit?msgs.filter(m=>!m.reply&&m.from!=="coach").length:0;
-  return `<nav class="tabs" role="tablist" aria-label="${esc(s.name||"")}">${TABS.map(([k,n])=>{const badge=k==="msg"&&unread?`<span class="tab-badge">${unread}</span>`:(k==="play"&&plays.length?`<span class="tab-n">${plays.length}</span>`:"");
+  return `<nav class="tabs" role="tablist" aria-label="${esc(s.name||"")}">${TABS.filter(([k])=>k!=="pro"||proUrl(s)).map(([k,n])=>{const badge=k==="msg"&&unread?`<span class="tab-badge">${unread}</span>`:(k==="play"&&plays.length?`<span class="tab-n">${plays.length}</span>`:"");
     return `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${curTab===k}" data-tab="${k}">${n[li()]}${badge}</button>`}).join("")}</nav>`}
 function panelHtml(k,L,R){const one=!R;return `<div class="cols${one?" one":""}" role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}" data-panel="${k}" ${curTab===k?"":"hidden"}><div class="col">${L}</div>${one?"":`<div class="col">${R}</div>`}</div>`}
 function setTab(k){if(!TABS.some(t=>t[0]===k))return;curTab=k;
@@ -1078,6 +1096,7 @@ function basicCard(s){
       ${s.email?"":`<p class="muted warn-t" style="margin:0;grid-column:1/-1">${T.notBound}</p>`}
       ${inviteHtml(s)}
       ${isAdmin&&coachDir.length?`<label class="field">${mc().coachOf}<select id="i-coach">${[ownerEmail(),...coachDir.map(c=>c.email)].map(e=>`<option value="${esc(e)}" ${e===coachOfStu(s)?"selected":""}>${esc(coachName(e))}</option>`).join("")}</select></label>`:""}
+      <label class="field" style="grid-column:1/-1">${pp().link}<input id="i-proplan" type="url" inputmode="url" autocomplete="off" value="${esc(s.proPlan||"")}" placeholder="${pp().linkPh}"></label>
       <label class="field">${T.genderF}<select id="i-gender"><option value="">${T.unsetG}</option><option value="m" ${s.gender==="m"?"selected":""}>${T.male}</option><option value="f" ${s.gender==="f"?"selected":""}>${T.female}</option></select></label>
       <div class="actions" style="grid-column:1/-1"><button class="primary" type="submit">${T.save}</button><span class="msg" id="m-basic"></span></div>
     </form>
@@ -1146,7 +1165,7 @@ function coachBar(){
   return `<div class="coach-in"><div class="coachbar">
     <span class="tag">${T.coach}</span>
     ${isAdmin&&coachDir.length?`<select id="cfilter" aria-label="${mc().coachOf}" style="flex:0 1 auto;width:auto"><option value="">${mc().all}</option>${[ownerEmail(),...coachDir.map(c=>c.email)].map(e=>`<option value="${esc(e)}" ${e===coachFilter?"selected":""}>${esc(coachName(e))}</option>`).join("")}</select>`:""}
-    <select id="pick" aria-label="${T.pick}"><option value="">${T.pick}</option>${visible().map(s=>`<option value="${s.id}" ${s.id===currentId?"selected":""}>${esc(s.name)}${overall(s.skills||{})!==null?` (${overall(s.skills||{})})`:""}${pendOf(s.id)?` · 💬${pendOf(s.id)}`:""}${s.email?"":` · ${T.unbound}`}${isAdmin&&coachDir.length&&!coachFilter&&coachOfStu(s)!==me.email?` · ${esc(coachName(coachOfStu(s)))}`:""}</option>`).join("")}</select>
+    <select id="pick" aria-label="${T.pick}"><option value="">${T.pick}</option>${visible().map(s=>`<option value="${s.id}" ${s.id===currentId?"selected":""}>${esc(s.name)}${overall(s.skills||{})!==null?` (${overall(s.skills||{})})`:""}${proUrl(s)?" · PRO":""}${pendOf(s.id)?` · 💬${pendOf(s.id)}`:""}${s.email?"":` · ${T.unbound}`}${isAdmin&&coachDir.length&&!coachFilter&&coachOfStu(s)!==me.email?` · ${esc(coachName(coachOfStu(s)))}`:""}</option>`).join("")}</select>
     <button id="b-new" type="button">${T.newStu}</button>
   </div>${students.length?"":`<p class="muted" style="margin:0">${T.shareHint}</p>`}</div>`;
 }
@@ -1167,17 +1186,20 @@ function render(){
       :`<div class="card empty"><p class="muted">${T.noId}</p></div>`;app.innerHTML=h;bind();return}
   if(!s){h+=`<div class="card empty"><h1 style="font-size:20px">${T.title}</h1><p class="muted">${canEdit?(students.length?T.emptyCoach:T.emptyNone):T.emptyStu}</p></div>`;app.innerHTML=h;bind();return}
   const upd=s.updatedAt?new Date(s.updatedAt).toLocaleDateString(T.locale):"";
-  h+=`<header class="head"><div><h1>${esc(s.name)}</h1></div><span class="muted">${upd?T.updated+upd:""}</span></header>`;
+  h+=`<header class="head"><div><h1>${esc(s.name)}${proBadge(s)}</h1></div><span class="muted">${upd?T.updated+upd:""}</span></header>`;
   watchMsgs(s.id);watchPlays(s.id);
   if(tabFor!==s.id){tabFor=s.id;curTab="ov"}
+  if(curTab==="pro"&&!proUrl(s))curTab="ov";
   h+=tabsHtml(s);
   h+=canEdit
     ?panelHtml("ov",skillsCard(s),basicCard(s)+(plays.length?`<section class="card">${playInsight(false)}</section>`:""))
+     +(proUrl(s)?panelHtml("pro",proPlanCard(s)):"")
      +panelHtml("lesson",infoCard(s)+practiceCard(s),recCard(s)+rowsCard(s))
      +panelHtml("play",playForm(s),playCard(s))
      +panelHtml("prog",curveCard(s)+proCard(s)+duprCard(),skillsEditor(s)+proEditor(s))
      +panelHtml("msg",`<section class="card" aria-label="${T.msgTitle}"><h2>${T.msgTitle}</h2>${msgBlock(s)}</section>`)
     :panelHtml("ov",nextCard(s),skillsCard(s))
+     +(proUrl(s)?panelHtml("pro",proPlanCard(s)):"")
      +panelHtml("lesson",practiceCard(s),rowsCard(s))
      +panelHtml("play",playForm(s),playCard(s))
      +panelHtml("prog",curveCard(s)+duprCard(),proCard(s))
@@ -1290,7 +1312,8 @@ function bind(){
     const em=val("i-email").trim().toLowerCase();
     if(em&&!EMAIL_RE.test(em)){flash("m-basic",T.emailBad);return}
     if(em&&students.some(x=>x.id!==s.id&&(x.email||"")===em)){flash("m-basic",T.emailUsed);return}
-    const d={name:val("i-name").trim()||T.newName,email:em,gender:val("i-gender")};if(isAdmin&&document.getElementById("i-coach"))d.coach=val("i-coach");
+    const pl=val("i-proplan").trim();if(pl&&!/^https:\/\/[^\s"'<>]+$/.test(pl)){flash("m-basic",pp().bad);return}
+    const d={name:val("i-name").trim()||T.newName,email:em,gender:val("i-gender"),proPlan:pl.slice(0,300)};if(isAdmin&&document.getElementById("i-coach"))d.coach=val("i-coach");
     const isNew=!!em&&em!==String(s.email||"").toLowerCase();if(isNew)d.joinedAt="";
     if(await save(s.id,d)){clean(fBasic);flash("m-basic",T.saved);
       if(isNew){const ok=await sendInvite({...s,email:em},em);ivNote={sid:s.id,t:Date.now(),text:ok?iv().sent.replace("{e}",em):iv().fail};render()}}
