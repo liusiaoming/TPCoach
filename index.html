@@ -1196,13 +1196,13 @@ function render(){
      +(proUrl(s)?panelHtml("pro",proPlanCard(s)):"")
      +panelHtml("lesson",infoCard(s)+practiceCard(s),recCard(s)+rowsCard(s))
      +panelHtml("play",playForm(s),playCard(s))
-     +panelHtml("prog",curveCard(s)+proCard(s)+duprCard(),skillsEditor(s)+proEditor(s))
+     +panelHtml("prog",curveCard(s)+duprCard(),skillsEditor(s))
      +panelHtml("msg",`<section class="card" aria-label="${T.msgTitle}"><h2>${T.msgTitle}</h2>${msgBlock(s)}</section>`)
     :panelHtml("ov",nextCard(s),skillsCard(s))
      +(proUrl(s)?panelHtml("pro",proPlanCard(s)):"")
      +panelHtml("lesson",practiceCard(s),rowsCard(s))
      +panelHtml("play",playForm(s),playCard(s))
-     +panelHtml("prog",curveCard(s)+duprCard(),proCard(s))
+     +panelHtml("prog",curveCard(s)+duprCard())
      +panelHtml("msg",msgCard(s));
   app.innerHTML=h;
   for(const k of ["rank","dupr","c-rows","c-next","coachm"])if(open[k]!==undefined&&document.getElementById(k))document.getElementById(k).open=open[k];
