@@ -1072,7 +1072,7 @@ function rowsCard(s){
     <h2>${T.progress}</h2>
     <div class="rows">${rec.map(r=>{const b=num(r.before,0),a=num(r.after,0),d=a-b;
       return `<div class="row">
-        <div class="item">${esc(r.item)}</div><div class="date">${esc(fmtWhen(r.date))}</div>
+        <div class="item">${esc(r.item)}${canEdit&&r.noLog?` <span class="muted" style="font-size:12px;font-weight:400">· ${lg().tag}</span>`:""}</div><div class="date">${esc(fmtWhen(r.date))}</div>
         <div class="balls"><span>${T.before}</span>${dots(b)}<span class="score">${b}/10</span><span>${T.after}</span>${dots(a)}<span class="score">${a}/10</span></div>
         ${d?`<div class="note"><span class="delta">${T.balls(d)}</span>${r.note?" · "+tx(s,r.note):""}</div>`:(r.note?`<div class="note">${tx(s,r.note)}</div>`:"")}
         ${r.video?(ytId(r.video)?`<button type="button" class="vid-btn" data-vid="${esc(r.rid)}" data-yt="${ytId(r.video)}">${ku().watch}</button><div class="vid" id="vid-${esc(r.rid)}" hidden></div>`:`<a class="btn-link vid-link" href="${esc(r.video)}" target="_blank" rel="noopener">${ku().open}</a>`):""}
@@ -1081,6 +1081,9 @@ function rowsCard(s){
   </section>`;
 }
 
+const LGUI={zh:{on:"加入 TPC 教學日誌",hint:"預設勾選：這堂課會同步到雲端 Ryan-Pickleball_Individual_Log.xlsx。不是 TPC 的課就取消勾選。",tag:"未加入教學日誌"},en:{on:"Add to the TPC teaching log",hint:"Checked by default: this lesson syncs to Ryan-Pickleball_Individual_Log.xlsx in Drive. Uncheck it for non-TPC lessons.",tag:"Not in teaching log"},ja:{on:"TPC 指導日誌に追加",hint:"初期設定でオン：このレッスンはドライブの Ryan-Pickleball_Individual_Log.xlsx に同期されます。TPC 以外のレッスンはオフにしてください。",tag:"指導日誌に未追加"}};
+function lg(){return LGUI[lang]||LGUI.zh}
+const logOn=s=>canEdit&&/^https:/.test(NOTIFY_URL)&&!!s&&(!s.coach||s.coach===ownerEmail());
 function recCard(s){
   return `<details class="card" id="ed-rec"><summary>${T.addRec}</summary>
     <form id="f-rec" class="grid">
@@ -1090,6 +1093,7 @@ function recCard(s){
       <label class="field">${T.afterN}<input id="r-after" type="number" min="0" max="10" required></label>
       <label class="field" style="grid-column:1/-1">${T.noteF}<input id="r-note" placeholder="${T.notePh}"></label>
       <label class="field" style="grid-column:1/-1">${ku().video}<input id="r-video" type="text" inputmode="url" autocomplete="off" placeholder="${ku().videoPh}"></label>
+      ${logOn(s)?`<label class="pro-toggle" style="grid-column:1/-1"><input type="checkbox" id="r-log" checked><span><b>${lg().on}</b><span class="muted">${lg().hint}</span></span></label>`:""}
       <div class="actions" style="grid-column:1/-1"><button class="primary" type="submit">${T.addBtn}</button><span class="msg" id="m-rec"></span></div>
     </form></details>`;
 }
@@ -1309,7 +1313,7 @@ function bind(){
   fRec?.addEventListener("submit",ev=>{ev.preventDefault();busy(fRec,async()=>{
     let vu=val("r-video").trim();if(vu&&!/^[a-z]+:\/\//i.test(vu)&&/^[\w-]+(\.[\w-]+)+(\/|$)/.test(vu))vu="https://"+vu;if(vu&&!/^https:\/\/\S+$/i.test(vu)){flash("m-rec",ku().videoBad);return}
     const r={rid:Math.random().toString(36).slice(2,9),date:dtVal("r-date"),item:val("r-item").trim(),
-      before:Math.max(0,Math.min(10,parseInt(val("r-before"))||0)),after:Math.max(0,Math.min(10,parseInt(val("r-after"))||0)),note:val("r-note").trim()};if(vu)r.video=vu;
+      before:Math.max(0,Math.min(10,parseInt(val("r-before"))||0)),after:Math.max(0,Math.min(10,parseInt(val("r-after"))||0)),note:val("r-note").trim()};if(vu)r.video=vu;const lgc=document.getElementById("r-log");if(lgc&&!lgc.checked)r.noLog=true;
     if(await save(s.id,{sessions:[...(s.sessions||[]),r]})){["r-item","r-before","r-after","r-note","r-video"].forEach(i=>{dirty.delete(i);const el=document.getElementById(i);if(el)el.value=""});dirty.delete("r-date-d");dirty.delete("r-date-t");flash("m-rec",T.added)}
   })});
   const fBasic=document.getElementById("f-basic");
