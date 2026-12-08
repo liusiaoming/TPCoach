@@ -332,6 +332,26 @@ details[open].card>summary::before{content:"－ "}
 .msg{font-size:13px;color:var(--court)}
 .empty{text-align:center;padding:32px 18px}
 @media (prefers-reduced-motion:no-preference){.track .fill,.track .dot{transition:all .4s ease}}
+
+.bdg-card .bdg-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bdg-card h2{margin:0}
+.bdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px 8px;margin-top:12px}
+.bdg{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative}
+.bdg-m{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#1b1406;background:radial-gradient(circle at 35% 30%,#fff8 0,#fff0 45%),var(--bc);box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--bc),0 4px 12px #0004}
+.bdg-m svg{width:30px;height:30px}
+.bdg-m b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.bdg-n{font-size:13px;font-weight:700;line-height:1.25}
+.bdg-d{font-size:11px;color:var(--muted);line-height:1.3}
+.bdg.off .bdg-m{background:var(--line);color:var(--muted);box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--line)}
+.bdg.off .bdg-n{color:var(--muted)}
+.bdg-p{width:56px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bdg-p i{display:block;height:100%;background:var(--court)}
+.bdg-new{position:absolute;top:-4px;right:calc(50% - 40px);background:#e5484d;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
+.bdg.new .bdg-m{animation:bdgPop .9s ease-out 1}
+.bdg-chip{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;line-height:1;vertical-align:6px;cursor:pointer;min-height:28px}
+.bdg-chip svg{width:16px;height:16px;color:#f2c94c}
+@keyframes bdgPop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.bdg.new .bdg-m{animation:none}}
 </style>
 
 </head>
@@ -703,6 +723,64 @@ function radar(sk){
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T.radar}" style="width:100%;height:auto;display:block;font-family:inherit">${g}</svg>`;
 }
 
+
+/* ===== 徽章：達到里程自動獲得 ===== */
+const BG_TIER={bronze:"#d9935a",silver:"#c3ccd6",gold:"#f2c94c",green:"#c6f24e",blue:"#6cc4ff"};
+const BG_ICON={
+  paddle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="10" cy="9" rx="6" ry="7"/><path d="M14 14l5 6"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg>',
+  leap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  crown:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><rect x="5" y="19" width="14" height="2" rx="1"/></svg>',
+  duo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="7.5" cy="8" rx="4" ry="5" transform="rotate(-20 7.5 8)"/><ellipse cx="16.5" cy="8" rx="4" ry="5" transform="rotate(20 16.5 8)"/><path d="M9.5 12.5L6 20M14.5 12.5L18 20"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 20h8"/></svg>',
+  medal:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" opacity=".7"/><circle cx="12" cy="15" r="6.5"/></svg>'
+};
+const BGUI={
+  zh:{title:"我的徽章",got:"已獲得 {a} / {b}",new:"NEW",newT:"獲得新徽章！",chip:"徽章",
+    l1:["第一堂課","完成第一堂課"],l5:["5 堂課","累積 5 堂課"],l10:["10 堂課","累積 10 堂課"],l20:["20 堂課","累積 20 堂課"],
+    leap:["大躍進","單次 10 球測驗進步 3 球以上"],perfect:["滿分","10 球測驗拿到 10/10"],up:["技術升級","總合評比比第一次進步 0.25"],
+    lv35:["3.5 等級","總合評比達到 3.5"],lv40:["4.0 等級","總合評比達到 4.0"],p1:["第一場球敘","記錄第一場球敘"],w1:["球敘首勝","球敘第一次贏球"],p10:["球敘 10 場","累積記錄 10 場球敘"]},
+  en:{title:"My badges",got:"{a} / {b} earned",new:"NEW",newT:"New badge earned!",chip:"Badges",
+    l1:["First lesson","Complete your first lesson"],l5:["5 lessons","Complete 5 lessons"],l10:["10 lessons","Complete 10 lessons"],l20:["20 lessons","Complete 20 lessons"],
+    leap:["Big leap","+3 balls in one 10-ball test"],perfect:["Perfect 10","Score 10/10 on a 10-ball test"],up:["Level up","Overall rating up 0.25 from your first"],
+    lv35:["3.5 level","Overall rating reaches 3.5"],lv40:["4.0 level","Overall rating reaches 4.0"],p1:["First open play","Log your first open play"],w1:["First win","Win an open-play match"],p10:["10 open plays","Log 10 open-play matches"]},
+  ja:{title:"マイバッジ",got:"{a} / {b} 獲得",new:"NEW",newT:"新しいバッジを獲得！",chip:"バッジ",
+    l1:["初レッスン","最初のレッスンを完了"],l5:["5 レッスン","レッスン 5 回達成"],l10:["10 レッスン","レッスン 10 回達成"],l20:["20 レッスン","レッスン 20 回達成"],
+    leap:["大きな一歩","10球テストで一度に3球以上アップ"],perfect:["パーフェクト","10球テストで 10/10"],up:["レベルアップ","総合評価が初回から 0.25 アップ"],
+    lv35:["3.5 レベル","総合評価 3.5 に到達"],lv40:["4.0 レベル","総合評価 4.0 に到達"],p1:["初試合","最初の試合を記録"],w1:["初勝利","試合で初めて勝利"],p10:["試合 10 回","試合を 10 回記録"]}
+};
+function bgU(){return BGUI[lang]||BGUI.zh}
+function dayKey(v){if(!v)return "";const str=String(v);if(/^\d{4}-\d{2}-\d{2}/.test(str)&&str.length<=10)return str;const d=new Date(str);return isNaN(d)?str.slice(0,10):d.toLocaleDateString("sv-SE")}
+function lessonCount(s){const set=new Set();(s.sessions||[]).forEach(r=>{const k=dayKey(r&&r.date);if(k)set.add(k)});(s.evals||[]).forEach(e=>{const k=dayKey(e&&e.t);if(k)set.add(k)});return set.size}
+function badgesOf(s){
+  const rec=s.sessions||[],gain=rec.reduce((m,r)=>Math.max(m,num(r.after,0)-num(r.before,0)),0),best=rec.reduce((m,r)=>Math.max(m,num(r.after,0)),0);
+  const ev=evalsOf(s),cur=overall(s.skills||{}),c=cur===null?0:+cur,first=ev.length?+ev[0].overall:c,n=lessonCount(s);
+  const ps=playFor===s.id?plays:[],wins=ps.filter(p=>p.res==="W").length;
+  const B=(id,icon,tier,have,need,txt)=>({id,icon,tier,have:Math.min(have,need),need,on:have>=need,txt});
+  return [
+    B("l1",null,"green",n,1,"1"),B("l5",null,"bronze",n,5,"5"),B("l10",null,"silver",n,10,"10"),B("l20",null,"gold",n,20,"20"),
+    B("leap","leap","blue",Math.max(0,gain),3),B("perfect","target","gold",best,10),
+    B("up","chart","green",ev.length?Math.round(Math.max(0,c-first)*100):0,25),
+    B("lv35","star","silver",c>=3.5?1:0,1),B("lv40","crown","gold",c>=4?1:0,1),
+    B("p1","duo","bronze",ps.length,1),B("w1","trophy","gold",wins,1),B("p10","duo","silver",ps.length,10,"10")
+  ];
+}
+function bgSeen(id){try{return JSON.parse(localStorage.getItem("bdg:"+id)||"[]")}catch(e){return []}}
+let bgTimer=null;
+function badgesCard(s){const U=bgU(),L=badgesOf(s),got=L.filter(b=>b.on);
+  const seen=canEdit?null:bgSeen(s.id),fresh=seen?got.filter(b=>!seen.includes(b.id)).map(b=>b.id):[];
+  let stored=true;try{stored=localStorage.getItem("bdg:"+s.id)!==null}catch(e){}const firstVisit=seen!==null&&!stored;
+  const isNew=id=>!firstVisit&&fresh.includes(id);
+  if(seen&&(fresh.length||!stored)){clearTimeout(bgTimer);bgTimer=setTimeout(()=>{try{localStorage.setItem("bdg:"+s.id,JSON.stringify(got.map(b=>b.id)))}catch(e){}},6000)}
+  const item=b=>{const [nm,ds]=U[b.id]||[b.id,""];const med=b.txt?`<b>${b.txt}</b>`:BG_ICON[b.icon];
+    return `<div class="bdg${b.on?"":" off"}${isNew(b.id)?" new":""}" title="${esc(ds)}">${isNew(b.id)?`<span class="bdg-new">${U.new}</span>`:""}<div class="bdg-m" style="--bc:${BG_TIER[b.tier]}" aria-hidden="true">${med}</div><div class="bdg-n">${esc(nm)}</div><div class="bdg-d">${esc(ds)}</div>${b.on||b.need<=1?"":`<div class="bdg-p" aria-label="${b.have}/${b.need}"><i style="width:${Math.round(b.have/b.need*100)}%"></i></div>`}</div>`};
+  const anyNew=!firstVisit&&fresh.length;
+  return `<section class="card bdg-card" id="badges" aria-label="${U.title}"><div class="bdg-h"><h2>${U.title}</h2><span class="muted">${U.got.replace("{a}",got.length).replace("{b}",L.length)}</span></div>
+    ${anyNew?`<p class="msg" style="margin:8px 0 0">${U.newT}</p>`:""}
+    <div class="bdg-grid">${[...got,...L.filter(b=>!b.on)].map(item).join("")}</div></section>`}
+function badgeChip(s){const n=badgesOf(s).filter(b=>b.on).length;return n?`<button type="button" class="bdg-chip" id="b-bdg" aria-label="${bgU().chip} ${n}">${BG_ICON.medal}${n}</button>`:""}
 function skillsCard(s){
   const sk=s.skills||{},ov=overall(sk),fixes=SKILL_KEYS.filter(k=>isFix(sk[k]));
   const best=SKILL_KEYS.map(k=>({k,v:skillVal(sk[k]),fix:isFix(sk[k])})).filter(x=>x.v!==null&&!x.fix).sort((a,b)=>b.v-a.v)[0];
@@ -1195,19 +1273,19 @@ function render(){
       :`<div class="card empty"><p class="muted">${T.noId}</p></div>`;app.innerHTML=h;bind();return}
   if(!s){h+=`<div class="card empty"><h1 style="font-size:20px">${T.title}</h1><p class="muted">${canEdit?(students.length?T.emptyCoach:T.emptyNone):T.emptyStu}</p></div>`;app.innerHTML=h;bind();return}
   const upd=s.updatedAt?new Date(s.updatedAt).toLocaleDateString(T.locale):"";
-  h+=`<header class="head"><div><h1>${esc(s.name)}${proBadge(s)}</h1></div><span class="muted">${upd?T.updated+upd:""}</span></header>`;
+  h+=`<header class="head"><div><h1>${esc(s.name)}${proBadge(s)}${badgeChip(s)}</h1></div><span class="muted">${upd?T.updated+upd:""}</span></header>`;
   watchMsgs(s.id);watchPlays(s.id);
   if(tabFor!==s.id){tabFor=s.id;curTab="ov"}
   if(curTab==="pro"&&!proUrl(s))curTab="ov";
   h+=tabsHtml(s);
   h+=canEdit
-    ?panelHtml("ov",skillsCard(s),basicCard(s)+(plays.length?`<section class="card">${playInsight(false)}</section>`:""))
+    ?panelHtml("ov",skillsCard(s),basicCard(s)+(plays.length?`<section class="card">${playInsight(false)}</section>`:"")+badgesCard(s))
      +(proUrl(s)?panelHtml("pro",proPlanCard(s)):"")
      +panelHtml("lesson",infoCard(s)+practiceCard(s),recCard(s)+rowsCard(s))
      +panelHtml("play",playForm(s),playCard(s))
      +panelHtml("prog",curveCard(s),skillsEditor(s)+duprCard())
      +panelHtml("msg",`<section class="card" aria-label="${T.msgTitle}"><h2>${T.msgTitle}</h2>${msgBlock(s)}</section>`)
-    :panelHtml("ov",nextCard(s),skillsCard(s))
+    :panelHtml("ov",nextCard(s)+badgesCard(s),skillsCard(s))
      +(proUrl(s)?panelHtml("pro",proPlanCard(s)):"")
      +panelHtml("lesson",practiceCard(s),rowsCard(s))
      +panelHtml("play",playForm(s),playCard(s))
@@ -1255,6 +1333,7 @@ function val(id){return document.getElementById(id)?.value??""}
 
 function bind(){
   const s=students.find(x=>x.id===currentId);
+  document.getElementById("b-bdg")?.addEventListener("click",()=>{setTab("ov");setTimeout(()=>document.getElementById("badges")?.scrollIntoView({behavior:"smooth",block:"start"}),50)});
   document.querySelectorAll(".prep input").forEach(cb=>cb.addEventListener("change",()=>{
     saveTicks(s.id,s.nextGoal||"",[...document.querySelectorAll(".prep input")].filter(x=>x.checked).map(x=>+x.dataset.i))}));
   document.getElementById("b-signout")?.addEventListener("click",()=>{stopAll();signOut(auth)});
