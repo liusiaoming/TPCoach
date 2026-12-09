@@ -344,6 +344,10 @@ details[open].card>summary::before{content:"－ "}
 .bdg-m svg.lau{width:38px;height:38px}
 .bdg-m .tap .eg{stroke:var(--bc)}
 .bdg.off .bdg-m .tap .eg{stroke:var(--line)}
+.bdg-sub{margin:18px 0 0;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+.bdg-sub .muted{font-size:13px;font-weight:400}
+.bdg-m b.bdg-ab{font-size:16px;letter-spacing:0}
+.bdg-m b.bdg-ab.sm{font-size:12px;letter-spacing:.02em}
 .bdg-st{display:flex;flex-direction:column;align-items:center;line-height:1;margin-top:-2px}
 .bdg-m .bdg-st svg{width:30px;height:30px}
 .bdg-m .bdg-st b{font-size:14px;margin-top:-1px}
@@ -742,6 +746,10 @@ const BG_ICON={
   crown:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><rect x="5" y="19" width="14" height="2" rx="1"/></svg>',
   duo:'<svg class="tap" viewBox="1.5 -1.2 21 21" fill="currentColor"><g transform="rotate(17 6.4 12.5)"><path d="M2.4 2.6q0-1.6 1.6-1.6h4.8q1.6 0 1.6 1.6v8.4q0 1.8-1.6 2.4l-1.2.6h-2.4l-1.2-.6q-1.6-.6-1.6-2.4z"/><path d="M3.8 2.6q0-.4.4-.4h4.4q.4 0 .4.4v7.9q0 .9-.8 1.2l-.9.4h-1.8l-.9-.4q-.8-.3-.8-1.2z" class="eg" fill="none" stroke-width=".55" opacity=".6"/><rect x="5.25" y="13.6" width="2.3" height="6.4" rx=".6"/><rect x="4.9" y="19.6" width="3" height="1.6" rx=".7"/><path d="M5.25 15.5h2.3M5.25 17.3h2.3" class="eg" stroke-width=".45" opacity=".55"/></g><g transform="rotate(-17 17.6 12.5)"><path d="M13.6 2.6q0-1.6 1.6-1.6h4.8q1.6 0 1.6 1.6v8.4q0 1.8-1.6 2.4l-1.2.6h-2.4l-1.2-.6q-1.6-.6-1.6-2.4z"/><path d="M15 2.6q0-.4.4-.4h4.4q.4 0 .4.4v7.9q0 .9-.8 1.2l-.9.4h-1.8l-.9-.4q-.8-.3-.8-1.2z" class="eg" fill="none" stroke-width=".55" opacity=".6"/><rect x="16.45" y="13.6" width="2.3" height="6.4" rx=".6"/><rect x="16.1" y="19.6" width="3" height="1.6" rx=".7"/><path d="M16.45 15.5h2.3M16.45 17.3h2.3" class="eg" stroke-width=".45" opacity=".55"/></g></svg>',
   laurel:'<svg class="lau" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="15.37" cy="20.84" rx="1.35" ry="2.5" transform="rotate(33.0 15.37 20.84)"/><ellipse cx="18.47" cy="18.75" rx="1.35" ry="2.5" transform="rotate(9.0 18.47 18.75)"/><ellipse cx="20.46" cy="15.58" rx="1.35" ry="2.5" transform="rotate(-15.0 20.46 15.58)"/><ellipse cx="20.98" cy="11.87" rx="1.35" ry="2.5" transform="rotate(-39.0 20.98 11.87)"/><ellipse cx="19.95" cy="8.27" rx="1.35" ry="2.5" transform="rotate(-63.0 19.95 8.27)"/><ellipse cx="8.63" cy="20.84" rx="1.35" ry="2.5" transform="rotate(-33.0 8.63 20.84)"/><ellipse cx="5.53" cy="18.75" rx="1.35" ry="2.5" transform="rotate(-9.0 5.53 18.75)"/><ellipse cx="3.54" cy="15.58" rx="1.35" ry="2.5" transform="rotate(15.0 3.54 15.58)"/><ellipse cx="3.02" cy="11.87" rx="1.35" ry="2.5" transform="rotate(39.0 3.02 11.87)"/><ellipse cx="4.05" cy="8.27" rx="1.35" ry="2.5" transform="rotate(63.0 4.05 8.27)"/><text x="12" y="15.6" text-anchor="middle" font-size="8.6" font-weight="800" font-family="inherit">10</text></svg>',
+  steps:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="5" height="6" rx="1"/><rect x="9.5" y="10" width="5" height="11" rx="1"/><rect x="16" y="4" width="5" height="17" rx="1"/></svg>',
+  steady:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="10" r="3"/><circle cx="12" cy="10" r="3"/><circle cx="19" cy="10" r="3"/><rect x="2" y="16" width="20" height="2.4" rx="1.2"/></svg>',
+  week:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.5l2.3 2.3 4.7-4.8"/></svg>',
+  revenge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.3-5.7"/><path d="M20 4v5h-5"/><path d="M9 12.5l2 2 4-4"/></svg>',
   trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 20h8"/></svg>',
   medal:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" opacity=".7"/><circle cx="12" cy="15" r="6.5"/></svg>'
 };
@@ -749,16 +757,26 @@ const BGUI={
   zh:{title:"我的徽章",got:"已獲得 {a} / {b}",new:"NEW",newT:"獲得新徽章！",chip:"徽章",
     l1:["第一堂課","完成第一堂課"],l5:["5 堂課","累積 5 堂課"],l10:["10 堂課","累積 10 堂課"],l20:["20 堂課","累積 20 堂課"],
     leap:["大躍進","單次 10 球測驗進步 3 球以上"],perfect:["滿分","10 球測驗拿到 10/10"],up:["技術升級","總合評比比第一次進步 0.25"],
-    lv35:["3.5 等級","總合評比達到 3.5"],lv40:["4.0 等級","總合評比達到 4.0"],p1:["第一場球敘","記錄第一場球敘"],w1:["球敘首勝","球敘第一次贏球"],p10:["球敘 10 場","累積記錄 10 場球敘"]},
+    lv35:["3.5 等級","總合評比達到 3.5"],lv40:["4.0 等級","總合評比達到 4.0"],p1:["第一場球敘","記錄第一場球敘"],w1:["球敘首勝","球敘第一次贏球"],p10:["球敘 10 場","累積記錄 10 場球敘"],
+    fix:["補短板","最弱的技術比第一次評估進步 0.5"],steady:["穩定輸出","同一項 10 球測驗連續 3 次課後 ≥7"],wk4:["4 週不間斷","連續 4 週都有上課或球敘"],rev:["復仇成功","輸給同一位對手後再贏回來"],skT:"技術專精",skD:"3.5 銀牌・4.0 金牌",
+    sk:{composure:"沉著大師",serve:"發球手",return:"接發專家",drive:"抽球手",transition:"過渡區通行證",reset:"重置高手",dink:"丁克大師",aggression:"反擊手",selection:"戰術大腦",special:"特技王"},
+    ab:{composure:"沉著",serve:"發球",return:"接發",drive:"抽球",transition:"過渡",reset:"重置",dink:"丁克",aggression:"反擊",selection:"戰術",special:"特技"}},
   en:{title:"My badges",got:"{a} / {b} earned",new:"NEW",newT:"New badge earned!",chip:"Badges",
     l1:["First lesson","Complete your first lesson"],l5:["5 lessons","Complete 5 lessons"],l10:["10 lessons","Complete 10 lessons"],l20:["20 lessons","Complete 20 lessons"],
     leap:["Big leap","+3 balls in one 10-ball test"],perfect:["Perfect 10","Score 10/10 on a 10-ball test"],up:["Level up","Overall rating up 0.25 from your first"],
-    lv35:["3.5 level","Overall rating reaches 3.5"],lv40:["4.0 level","Overall rating reaches 4.0"],p1:["First open play","Log your first open play"],w1:["First win","Win an open-play match"],p10:["10 open plays","Log 10 open-play matches"]},
+    lv35:["3.5 level","Overall rating reaches 3.5"],lv40:["4.0 level","Overall rating reaches 4.0"],p1:["First open play","Log your first open play"],w1:["First win","Win an open-play match"],p10:["10 open plays","Log 10 open-play matches"],
+    fix:["Weak spot fixed","Your weakest skill is up 0.5 from your first rating"],steady:["Steady","3 tests in a row at 7+ on the same 10-ball test"],wk4:["4-week streak","Played or had a lesson 4 weeks in a row"],rev:["Payback","Beat an opponent you lost to before"],skT:"Skill mastery",skD:"3.5 silver · 4.0 gold",
+    sk:{composure:"Ice cool",serve:"Server",return:"Return pro",drive:"Driver",transition:"Transition pass",reset:"Reset pro",dink:"Dink master",aggression:"Counter-puncher",selection:"Strategist",special:"Trick shot"},
+    ab:{composure:"CMP",serve:"SRV",return:"RTN",drive:"DRV",transition:"TRN",reset:"RST",dink:"DNK",aggression:"CTR",selection:"SEL",special:"SPC"}},
   ja:{title:"マイバッジ",got:"{a} / {b} 獲得",new:"NEW",newT:"新しいバッジを獲得！",chip:"バッジ",
     l1:["初レッスン","最初のレッスンを完了"],l5:["5 レッスン","レッスン 5 回達成"],l10:["10 レッスン","レッスン 10 回達成"],l20:["20 レッスン","レッスン 20 回達成"],
     leap:["大きな一歩","10球テストで一度に3球以上アップ"],perfect:["パーフェクト","10球テストで 10/10"],up:["レベルアップ","総合評価が初回から 0.25 アップ"],
-    lv35:["3.5 レベル","総合評価 3.5 に到達"],lv40:["4.0 レベル","総合評価 4.0 に到達"],p1:["初試合","最初の試合を記録"],w1:["初勝利","試合で初めて勝利"],p10:["試合 10 回","試合を 10 回記録"]}
+    lv35:["3.5 レベル","総合評価 3.5 に到達"],lv40:["4.0 レベル","総合評価 4.0 に到達"],p1:["初試合","最初の試合を記録"],w1:["初勝利","試合で初めて勝利"],p10:["試合 10 回","試合を 10 回記録"],
+    fix:["弱点克服","一番弱いスキルが初回から 0.5 アップ"],steady:["安定感","同じ10球テストで3回連続 7 以上"],wk4:["4 週連続","4 週連続でレッスンか試合"],rev:["リベンジ","負けた相手に勝ち返す"],skT:"スキルマスター",skD:"3.5 で銀・4.0 で金",
+    sk:{composure:"冷静マスター",serve:"サーバー",return:"リターン名人",drive:"ドライバー",transition:"トランジション",reset:"リセット名人",dink:"ディンクマスター",aggression:"カウンター",selection:"戦術家",special:"トリックショット"},
+    ab:{composure:"CMP",serve:"SRV",return:"RTN",drive:"DRV",transition:"TRN",reset:"RST",dink:"DNK",aggression:"CTR",selection:"SEL",special:"SPC"}}
 };
+const BG_SK={"composure": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 13h4.5l2.2-5 3.6 10 2.4-5H22\"/></svg>", "serve": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5.5\" cy=\"17\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M7.5 14C9.5 8 14 5.5 19.5 5.5\" stroke-dasharray=\"2.2 2.4\"/><path d=\"M15 5h5v5\"/></svg>", "return": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 7H9a5 5 0 000 10h2\"/><path d=\"M15 3l4 4-4 4\" /><circle cx=\"15.5\" cy=\"17\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/></svg>", "drive": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"17\" cy=\"12\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M2 8h8M4 12h7M2 16h8\"/></svg>", "transition": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4h18\" stroke-width=\"2.4\"/><path d=\"M6 20l6-5 6 5M6 13.5l6-5 6 5\"/></svg>", "reset": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"/><path d=\"M4 5c7 0 11 4 12 10\" stroke-dasharray=\"2.2 2.4\"/><circle cx=\"16.5\" cy=\"17\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/></svg>", "dink": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 14v7\" stroke-width=\"2.6\"/><path d=\"M2 21h20\"/><path d=\"M4 17C6 7 14 6 17.5 13\" stroke-dasharray=\"2.2 2.4\"/><circle cx=\"18.6\" cy=\"16.4\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\"/></svg>", "aggression": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M13.5 2L5 13.5h6L9.5 22 19 9.5h-6.2z\"/></svg>", "selection": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><rect x=\"7\" y=\"1.5\" width=\"10\" height=\"21\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"7\" r=\"2.1\"/><circle cx=\"12\" cy=\"12\" r=\"2.1\" opacity=\".55\"/><circle cx=\"12\" cy=\"17\" r=\"2.1\" opacity=\".3\"/></svg>", "special": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z\"/><circle cx=\"19.5\" cy=\"4.5\" r=\"1.6\"/></svg>"};
 function bgU(){return BGUI[lang]||BGUI.zh}
 function dayKey(v){if(!v)return "";const str=String(v);if(/^\d{4}-\d{2}-\d{2}/.test(str)&&str.length<=10)return str;const d=new Date(str);return isNaN(d)?str.slice(0,10):d.toLocaleDateString("sv-SE")}
 function lessonCount(s){const set=new Set();(s.sessions||[]).forEach(r=>{const k=dayKey(r&&r.date);if(k)set.add(k)});(s.evals||[]).forEach(e=>{const k=dayKey(e&&e.t);if(k)set.add(k)});return set.size}
@@ -772,9 +790,20 @@ function badgesOf(s){
     B("leap","leap","blue",Math.max(0,gain),3),B("perfect","laurel","gold",best,10),
     B("up","chart","green",ev.length?Math.round(Math.max(0,c-first)*100):0,25),
     B("lv35","star","silver",c>=3.5?1:0,1),B("lv40","crown","gold",c>=4?1:0,1),
-    B("p1","duo","bronze",ps.length,1),B("w1","trophy","gold",wins,1),B("p10","duo","silver",ps.length,10,"10")
+    B("p1","duo","bronze",ps.length,1),B("w1","trophy","gold",wins,1),B("p10","duo","silver",ps.length,10,"10"),
+    B("fix","steps","green",bgFix(s,ev),50),B("steady","steady","blue",bgSteady(rec),3),B("wk4","week","green",bgWeeks(s,ps),4),B("rev","revenge","gold",bgRevenge(ps),1),
+    ...SKILL_KEYS.map(k=>{const v=skillVal((s.skills||{})[k]);const g=v!==null&&v>=4,sv=v!==null&&v>=3.5;
+      return {id:"sk_"+k+(g?"_g":""),sk:k,tier:g?"gold":"silver",on:sv,have:v===null?0:Math.max(0,Math.round((Math.min(v,3.5)-2.75)*100)),need:75}})
   ];
 }
+function bgFix(s,ev){const f=ev.length>1&&ev[0].levels||null;if(!f)return 0;const ks=Object.keys(f).filter(k=>SKILL_KEYS.includes(k));if(!ks.length)return 0;
+  const lo=Math.min(...ks.map(k=>+f[k])),cur=levelsOf(s.skills||{});return Math.round(Math.max(0,...ks.filter(k=>+f[k]===lo&&cur[k]!=null).map(k=>cur[k]-lo))*100)}
+function bgSteady(rec){const by={};rec.forEach(r=>{const k=String(r&&r.item||"").trim();if(k&&r.after!==""&&r.after!=null)(by[k]=by[k]||[]).push(r)});let best=0;
+  Object.values(by).forEach(a=>{a.sort((x,y)=>String(x.date).localeCompare(String(y.date)));let run=0;a.forEach(r=>{run=num(r.after,0)>=7?run+1:0;best=Math.max(best,run)})});return best}
+function bgWeeks(s,ps){const w=new Set();const add=v=>{const k=dayKey(v);const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(k);if(m)w.add(Math.floor((Date.UTC(+m[1],m[2]-1,+m[3])/864e5+3)/7))};
+  (s.sessions||[]).forEach(r=>add(r&&r.date));(s.evals||[]).forEach(e=>add(e&&e.t));ps.forEach(p=>add(p.date));
+  const a=[...w].sort((x,y)=>x-y);let best=0,run=0;a.forEach((x,i)=>{run=i&&x===a[i-1]+1?run+1:1;best=Math.max(best,run)});return best}
+function bgRevenge(ps){const lost=new Set();let ok=0;ps.slice().sort((a,b)=>String(a.date+a.t).localeCompare(String(b.date+b.t))).forEach(p=>{const o=String(p.opp||"").trim().toLowerCase();if(!o)return;if(p.res==="L")lost.add(o);else if(lost.has(o))ok=1});return ok}
 function bgSeen(id){try{return JSON.parse(localStorage.getItem("bdg:"+id)||"[]")}catch(e){return []}}
 let bgTimer=null;
 function badgesCard(s){const U=bgU(),L=badgesOf(s),got=L.filter(b=>b.on);
@@ -782,12 +811,16 @@ function badgesCard(s){const U=bgU(),L=badgesOf(s),got=L.filter(b=>b.on);
   let stored=true;try{stored=localStorage.getItem("bdg:"+s.id)!==null}catch(e){}const firstVisit=seen!==null&&!stored;
   const isNew=id=>!firstVisit&&fresh.includes(id);
   if(seen&&(fresh.length||!stored)){clearTimeout(bgTimer);bgTimer=setTimeout(()=>{try{localStorage.setItem("bdg:"+s.id,JSON.stringify(got.map(b=>b.id)))}catch(e){}},6000)}
-  const item=b=>{const [nm,ds]=U[b.id]||[b.id,""];const med=b.txt&&b.icon?`<span class="bdg-st">${BG_ICON[b.icon]}<b>${b.txt}</b></span>`:b.txt?`<b>${b.txt}</b>`:BG_ICON[b.icon];
+  const item=b=>{if(b.sk){const nm=U.sk[b.sk],ds=U.skD.replace("{s}",T.skills[b.sk]||b.sk),ab=U.ab[b.sk];
+      return `<div class="bdg${b.on?"":" off"}${isNew(b.id)?" new":""}" title="${esc(ds)}">${isNew(b.id)?`<span class="bdg-new">${U.new}</span>`:""}<div class="bdg-m" style="--bc:${BG_TIER[b.tier]}" aria-hidden="true">${BG_SK[b.sk]||`<b class="bdg-ab">${esc(ab)}</b>`}</div><div class="bdg-n">${esc(nm)}</div><div class="bdg-d">${esc(ds)}</div>${b.on?"":`<div class="bdg-p" aria-label="${b.have}/${b.need}"><i style="width:${Math.round(b.have/b.need*100)}%"></i></div>`}</div>`}
+    const [nm,ds]=U[b.id]||[b.id,""];const med=b.txt&&b.icon?`<span class="bdg-st">${BG_ICON[b.icon]}<b>${b.txt}</b></span>`:b.txt?`<b>${b.txt}</b>`:BG_ICON[b.icon];
     return `<div class="bdg${b.on?"":" off"}${isNew(b.id)?" new":""}" title="${esc(ds)}">${isNew(b.id)?`<span class="bdg-new">${U.new}</span>`:""}<div class="bdg-m" style="--bc:${BG_TIER[b.tier]}" aria-hidden="true">${med}</div><div class="bdg-n">${esc(nm)}</div><div class="bdg-d">${esc(ds)}</div>${b.on||b.need<=1?"":`<div class="bdg-p" aria-label="${b.have}/${b.need}"><i style="width:${Math.round(b.have/b.need*100)}%"></i></div>`}</div>`};
   const anyNew=!firstVisit&&fresh.length;
   return `<section class="card bdg-card" id="badges" aria-label="${U.title}"><div class="bdg-h"><h2>${U.title}</h2><span class="muted">${U.got.replace("{a}",got.length).replace("{b}",L.length)}</span></div>
     ${anyNew?`<p class="msg" style="margin:8px 0 0">${U.newT}</p>`:""}
-    <div class="bdg-grid">${[...got,...L.filter(b=>!b.on)].map(item).join("")}</div></section>`}
+    <div class="bdg-grid">${[...got,...L.filter(b=>!b.on)].filter(b=>!b.sk).map(item).join("")}</div>
+    <h3 class="bdg-sub">${U.skT} <span class="muted">${L.filter(b=>b.sk&&b.on).length} / ${SKILL_KEYS.length}</span></h3>
+    <div class="bdg-grid">${[...got,...L.filter(b=>!b.on)].filter(b=>b.sk).map(item).join("")}</div></section>`}
 function badgeChip(s){const n=badgesOf(s).filter(b=>b.on).length;return n?`<button type="button" class="bdg-chip" id="b-bdg" aria-label="${bgU().chip} ${n}">${BG_ICON.medal}${n}</button>`:""}
 function skillsCard(s){
   const sk=s.skills||{},ov=overall(sk),fixes=SKILL_KEYS.filter(k=>isFix(sk[k]));
