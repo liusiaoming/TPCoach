@@ -361,6 +361,8 @@ details[open].card>summary::before{content:"－ "}
 .bdg.new .bdg-m{animation:bdgPop .9s ease-out 1}
 .bdg-chip{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;line-height:1;vertical-align:6px;cursor:pointer;min-height:28px}
 .bdg-chip svg{width:16px;height:16px;color:#f2c94c}
+.share-chip{border-color:var(--court);color:var(--court)}
+.share-chip svg{color:var(--court);width:15px;height:15px}
 @keyframes bdgPop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.bdg.new .bdg-m{animation:none}}
 </style>
@@ -1316,7 +1318,7 @@ function render(){
       :`<div class="card empty"><p class="muted">${T.noId}</p></div>`;app.innerHTML=h;bind();return}
   if(!s){h+=`<div class="card empty"><h1 style="font-size:20px">${T.title}</h1><p class="muted">${canEdit?(students.length?T.emptyCoach:T.emptyNone):T.emptyStu}</p></div>`;app.innerHTML=h;bind();return}
   const upd=s.updatedAt?new Date(s.updatedAt).toLocaleDateString(T.locale):"";
-  h+=`<header class="head"><div><h1>${esc(s.name)}${proBadge(s)}${badgeChip(s)}</h1></div><span class="muted">${upd?T.updated+upd:""}</span></header>`;
+  h+=`<header class="head"><div><h1>${esc(s.name)}${proBadge(s)}${badgeChip(s)}${canEdit&&s.email&&!s.joinedAt?`<button type="button" class="bdg-chip share-chip" id="b-share2" aria-label="${iv().share}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>${iv().share}</button>`:""}</h1></div><span class="muted">${upd?T.updated+upd:""}</span></header>`;
   watchMsgs(s.id);watchPlays(s.id);
   if(tabFor!==s.id){tabFor=s.id;curTab="ov"}
   if(curTab==="pro"&&!proUrl(s))curTab="ov";
@@ -1449,10 +1451,10 @@ function bind(){
     if(await save(s.id,d)){clean(fBasic);flash("m-basic",T.saved);
       if(isNew){const ok=await sendInvite({...s,email:em},em);ivNote={sid:s.id,t:Date.now(),text:ok?iv().sent.replace("{e}",em):iv().fail};render()}}
   })});
-  document.getElementById("b-share")?.addEventListener("click",async()=>{const u=iv(),url=location.origin+location.pathname+"?openExternalBrowser=1";
+  ["b-share","b-share2"].forEach(bid=>document.getElementById(bid)?.addEventListener("click",async()=>{const u=iv(),url=location.origin+location.pathname+"?openExternalBrowser=1";
     const text=u.shareMsg.replace("{n}",s.name||"").replace("{c}",String(me&&me.name||"").trim()||"").replace("{e}",s.email||"").replace(/^ +| {2,}/g," ").trim();
     if(navigator.share){try{await navigator.share({title:"TPCoach",text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
-    try{await navigator.clipboard.writeText(text+"\n"+url);ivNote={sid:s.id,t:Date.now(),text:u.copied}}catch(e){window.prompt(u.share,text+"\n"+url);return}render()});
+    try{await navigator.clipboard.writeText(text+"\n"+url);ivNote={sid:s.id,t:Date.now(),text:u.copied}}catch(e){window.prompt(u.share,text+"\n"+url);return}if(bid==="b-share2"){const b=document.getElementById("b-share2");if(b){b.textContent="✓ "+u.copied.split(/[，。.]/)[0];setTimeout(render,2500)}}else render()}));
   document.getElementById("b-invite")?.addEventListener("click",async e=>{const b=e.currentTarget;b.disabled=true;const ok=await sendInvite(s,s.email);ivNote={sid:s.id,t:Date.now(),text:ok?iv().resent:iv().fail};b.disabled=false;render()});
   const fInfo=document.getElementById("f-info");
   fInfo?.addEventListener("submit",ev=>{ev.preventDefault();busy(fInfo,async()=>{
