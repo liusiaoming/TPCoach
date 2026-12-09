@@ -341,6 +341,7 @@ details[open].card>summary::before{content:"－ "}
 .bdg-m svg{width:28px;height:28px}
 .bdg-m b{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .bdg-m svg.tap{width:38px;height:38px}
+.bdg-m svg.lau{width:38px;height:38px}
 .bdg-m .tap .eg{stroke:var(--bc)}
 .bdg.off .bdg-m .tap .eg{stroke:var(--line)}
 .bdg-st{display:flex;flex-direction:column;align-items:center;line-height:1;margin-top:-2px}
@@ -740,6 +741,7 @@ const BG_ICON={
   star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   crown:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><rect x="5" y="19" width="14" height="2" rx="1"/></svg>',
   duo:'<svg class="tap" viewBox="1.5 -1.2 21 21" fill="currentColor"><g transform="rotate(17 6.4 12.5)"><path d="M2.4 2.6q0-1.6 1.6-1.6h4.8q1.6 0 1.6 1.6v8.4q0 1.8-1.6 2.4l-1.2.6h-2.4l-1.2-.6q-1.6-.6-1.6-2.4z"/><path d="M3.8 2.6q0-.4.4-.4h4.4q.4 0 .4.4v7.9q0 .9-.8 1.2l-.9.4h-1.8l-.9-.4q-.8-.3-.8-1.2z" class="eg" fill="none" stroke-width=".55" opacity=".6"/><rect x="5.25" y="13.6" width="2.3" height="6.4" rx=".6"/><rect x="4.9" y="19.6" width="3" height="1.6" rx=".7"/><path d="M5.25 15.5h2.3M5.25 17.3h2.3" class="eg" stroke-width=".45" opacity=".55"/></g><g transform="rotate(-17 17.6 12.5)"><path d="M13.6 2.6q0-1.6 1.6-1.6h4.8q1.6 0 1.6 1.6v8.4q0 1.8-1.6 2.4l-1.2.6h-2.4l-1.2-.6q-1.6-.6-1.6-2.4z"/><path d="M15 2.6q0-.4.4-.4h4.4q.4 0 .4.4v7.9q0 .9-.8 1.2l-.9.4h-1.8l-.9-.4q-.8-.3-.8-1.2z" class="eg" fill="none" stroke-width=".55" opacity=".6"/><rect x="16.45" y="13.6" width="2.3" height="6.4" rx=".6"/><rect x="16.1" y="19.6" width="3" height="1.6" rx=".7"/><path d="M16.45 15.5h2.3M16.45 17.3h2.3" class="eg" stroke-width=".45" opacity=".55"/></g></svg>',
+  laurel:'<svg class="lau" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="15.37" cy="20.84" rx="1.35" ry="2.5" transform="rotate(33.0 15.37 20.84)"/><ellipse cx="18.47" cy="18.75" rx="1.35" ry="2.5" transform="rotate(9.0 18.47 18.75)"/><ellipse cx="20.46" cy="15.58" rx="1.35" ry="2.5" transform="rotate(-15.0 20.46 15.58)"/><ellipse cx="20.98" cy="11.87" rx="1.35" ry="2.5" transform="rotate(-39.0 20.98 11.87)"/><ellipse cx="19.95" cy="8.27" rx="1.35" ry="2.5" transform="rotate(-63.0 19.95 8.27)"/><ellipse cx="8.63" cy="20.84" rx="1.35" ry="2.5" transform="rotate(-33.0 8.63 20.84)"/><ellipse cx="5.53" cy="18.75" rx="1.35" ry="2.5" transform="rotate(-9.0 5.53 18.75)"/><ellipse cx="3.54" cy="15.58" rx="1.35" ry="2.5" transform="rotate(15.0 3.54 15.58)"/><ellipse cx="3.02" cy="11.87" rx="1.35" ry="2.5" transform="rotate(39.0 3.02 11.87)"/><ellipse cx="4.05" cy="8.27" rx="1.35" ry="2.5" transform="rotate(63.0 4.05 8.27)"/><text x="12" y="15.6" text-anchor="middle" font-size="8.6" font-weight="800" font-family="inherit">10</text></svg>',
   trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 20h8"/></svg>',
   medal:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" opacity=".7"/><circle cx="12" cy="15" r="6.5"/></svg>'
 };
@@ -767,7 +769,7 @@ function badgesOf(s){
   const B=(id,icon,tier,have,need,txt)=>({id,icon,tier,have:Math.min(have,need),need,on:have>=need,txt});
   return [
     B("l1",null,"green",n,1,"1"),B("l5",null,"bronze",n,5,"5"),B("l10",null,"silver",n,10,"10"),B("l20",null,"gold",n,20,"20"),
-    B("leap","leap","blue",Math.max(0,gain),3),B("perfect","target","gold",best,10),
+    B("leap","leap","blue",Math.max(0,gain),3),B("perfect","laurel","gold",best,10),
     B("up","chart","green",ev.length?Math.round(Math.max(0,c-first)*100):0,25),
     B("lv35","star","silver",c>=3.5?1:0,1),B("lv40","crown","gold",c>=4?1:0,1),
     B("p1","duo","bronze",ps.length,1),B("w1","trophy","gold",wins,1),B("p10","duo","silver",ps.length,10,"10")
