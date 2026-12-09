@@ -1292,6 +1292,7 @@ function rankCard(open){
 function coachBar(){
   return `<div class="coach-in"><div class="coachbar">
     <span class="tag">${T.coach}</span>
+    <span class="muted" style="flex:0 0 auto;white-space:nowrap;font-size:14px">${({zh:"共 {n} 位學員",en:"{n} students",ja:"生徒 {n} 人"}[lang]||"共 {n} 位學員").replace("{n}",visible().length)}</span>
     ${isAdmin&&coachDir.length?`<select id="cfilter" aria-label="${mc().coachOf}" style="flex:0 1 auto;width:auto"><option value="">${mc().all}</option>${[ownerEmail(),...coachDir.map(c=>c.email)].map(e=>`<option value="${esc(e)}" ${e===coachFilter?"selected":""}>${esc(coachName(e))}</option>`).join("")}</select>`:""}
     <select id="pick" aria-label="${T.pick}"><option value="">${T.pick}</option>${visible().map(s=>`<option value="${s.id}" ${s.id===currentId?"selected":""}>${esc(s.name)}${overall(s.skills||{})!==null?` (${overall(s.skills||{})})`:""}${proUrl(s)?" · PRO":""}${pendOf(s.id)?` · 💬${pendOf(s.id)}`:""}${s.email?"":` · ${T.unbound}`}${isAdmin&&coachDir.length&&!coachFilter&&coachOfStu(s)!==me.email?` · ${esc(coachName(coachOfStu(s)))}`:""}</option>`).join("")}</select>
     <button id="b-new" type="button">${T.newStu}</button>
