@@ -380,7 +380,7 @@ details[open].card>summary::before{content:"－ "}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,onSnapshot,getDoc,getDocs,setDoc,updateDoc,deleteDoc,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===== 設定區：從 Firebase 專案設定複製貼上 ===== */
@@ -468,7 +468,7 @@ Object.assign(I18N.zh,{
   logoutHint:"共用裝置使用後請按登出。",signOutBtn:"登出",
   notLinked:"教練還沒把你的帳號加入學習歷程",sendCode:"請把下面這個 Email 告訴教練，教練加入後重新整理即可看到。",
   noId:"無法取得你的帳號資訊，請重新登入。",
-  signInTitle:"TPCoach",signInHint:"請用 Google 帳號登入，只會看到你自己的學習紀錄。",signInBtn:"使用 Google 登入",signInFail:"登入失敗：",
+  signInTitle:"TPCoach",signInHint:"用 Google 帳號或 Email 登入，只會看到你自己的學習紀錄。",signInBtn:"使用 Google 登入",signInFail:"登入失敗：",
   lineWarn:"你正在 LINE 內建瀏覽器中開啟，Google 不允許在這裡登入。請點右上角選單選擇「以預設瀏覽器開啟」，或按下方按鈕。",openExternal:"用瀏覽器開啟",
   setupNeeded:"尚未完成 Firebase 設定：請在 index.html 的設定區填入 FIREBASE_CONFIG。",
   emailF:"學員 Google Email（登入用）",emailPh:"例：student@gmail.com",emailBad:"Email 格式不正確",emailUsed:"這個 Email 已經用在其他學員",
@@ -490,7 +490,7 @@ Object.assign(I18N.ja,{
   logoutHint:"共有端末では使用後にログアウトしてください。",signOutBtn:"ログアウト",
   notLinked:"コーチがまだあなたのアカウントを登録していません",sendCode:"下のメールアドレスをコーチに伝えてください。登録後にページを再読み込みすると表示されます。",
   noId:"アカウント情報を取得できません。もう一度ログインしてください。",
-  signInTitle:"TPCoach",signInHint:"Google アカウントでログインしてください。自分の記録だけが表示されます。",signInBtn:"Google でログイン",signInFail:"ログインできませんでした：",
+  signInTitle:"TPCoach",signInHint:"Google アカウントかメールでログインしてください。自分の記録だけが表示されます。",signInBtn:"Google でログイン",signInFail:"ログインできませんでした：",
   lineWarn:"LINE のアプリ内ブラウザで開いています。Google はここでのログインを許可していません。右上のメニューから「デフォルトのブラウザで開く」を選ぶか、下のボタンを押してください。",openExternal:"ブラウザで開く",
   setupNeeded:"Firebase の設定が未完了です。index.html の設定欄に FIREBASE_CONFIG を入力してください。",
   emailF:"生徒の Google メール（ログイン用）",emailPh:"例：student@gmail.com",emailBad:"メールアドレスの形式が正しくありません",emailUsed:"このメールアドレスは別の生徒に使われています",
@@ -512,7 +512,7 @@ Object.assign(I18N.en,{
   logoutHint:"Sign out when you're done on a shared device.",signOutBtn:"Sign out",
   notLinked:"Your coach hasn't added your account yet",sendCode:"Give your coach the email below. Once they add it, refresh this page.",
   noId:"Couldn't read your account. Please sign in again.",
-  signInTitle:"TPCoach",signInHint:"Sign in with Google. You'll only see your own progress.",signInBtn:"Sign in with Google",signInFail:"Couldn't sign in: ",
+  signInTitle:"TPCoach",signInHint:"Sign in with Google or email. You'll only see your own progress.",signInBtn:"Sign in with Google",signInFail:"Couldn't sign in: ",
   lineWarn:"You're in LINE's built-in browser, where Google doesn't allow sign-in. Use the menu at the top right to open in your default browser, or tap the button below.",openExternal:"Open in browser",
   setupNeeded:"Firebase isn't set up yet. Fill in FIREBASE_CONFIG in the settings block of index.html.",
   emailF:"Student's Google email (for sign-in)",emailPh:"e.g. student@gmail.com",emailBad:"That email doesn't look right",emailUsed:"That email is already used by another student",
@@ -570,7 +570,7 @@ function b64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onl
 async function uploadFile(sid,f){const isV=/^video\//.test(f.type);const g=isV?f:await shrinkImage(f);if(isV&&g.size>30*1024*1024)throw new Error(up().big);
   const token=await auth.currentUser.getIdToken();const r=await fetch(NOTIFY_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"upload",sid,token,name:g.name||"file",mime:g.type||(isV?"video/mp4":"image/jpeg"),data:await b64(g)})});
   const j=await r.json();if(!j||!j.ok||!DRIVE_ID.test(String(j.id||"")))throw new Error(up().fail);return {k:isV?"vid":"img",id:j.id}}
-const IVUI={"zh":{"sent":"已寄出邀請信到 {e}","joined":"✅ 學員已於 {d} 登入","wait":"⏳ 學員尚未登入","invited":"邀請信已於 {d} 寄出","resend":"重寄邀請信","resent":"已重寄邀請信","fail":"邀請信寄送失敗，請稍後再試","share":"分享連結","copied":"已複製邀請文字和連結，貼到 LINE 傳給學員","shareMsg":"{n} 你好！這是 {c} 教練的學習紀錄系統 TPCoach，可以看到你的技術評估、進步曲線和下次上課重點。\n請用這個 Gmail 登入：{e}\n（從 LINE 打開時請改用 Safari 或 Chrome）"},"ja":{"sent":"{e} に招待メールを送りました","joined":"✅ 生徒は {d} にログインしました","wait":"⏳ 生徒はまだログインしていません","invited":"招待メールは {d} に送信済み","resend":"招待メールを再送","resent":"招待メールを再送しました","fail":"招待メールを送れませんでした。後でもう一度お試しください","share":"リンクを共有","copied":"招待文とリンクをコピーしました。LINE に貼り付けて送ってください","shareMsg":"{n} さん、こんにちは！{c} コーチの学習記録システム TPCoach です。スキル評価・上達グラフ・次回レッスンの重点が見られます。\nこの Gmail でログインしてください：{e}\n（LINE から開く場合は Safari または Chrome で開いてください）"},"en":{"sent":"Invitation sent to {e}","joined":"✅ Student signed in on {d}","wait":"⏳ Student hasn't signed in yet","invited":"Invitation sent on {d}","resend":"Resend invitation","resent":"Invitation resent","fail":"Couldn't send the invitation. Please try again later","share":"Share link","copied":"Invitation text and link copied. Paste it into LINE to send","shareMsg":"Hi {n}! This is {c}'s coaching log, TPCoach. You can see your skill ratings, progress curve and next-lesson focus.\nPlease sign in with this Gmail: {e}\n(If you open it from LINE, switch to Safari or Chrome.)"}};
+const IVUI={"zh":{"sent":"已寄出邀請信到 {e}","joined":"✅ 學員已於 {d} 登入","wait":"⏳ 學員尚未登入","invited":"邀請信已於 {d} 寄出","resend":"重寄邀請信","resent":"已重寄邀請信","fail":"邀請信寄送失敗，請稍後再試","share":"分享連結","copied":"已複製邀請文字和連結，貼到 LINE 傳給學員","shareMsg":"{n} 你好！這是 {c} 教練的學習紀錄系統 TPCoach，可以看到你的技術評估、進步曲線和下次上課重點。\n請用這個 Email 登入（Google 或 Email 登入連結都可以）：{e}\n（從 LINE 打開時請改用 Safari 或 Chrome）"},"ja":{"sent":"{e} に招待メールを送りました","joined":"✅ 生徒は {d} にログインしました","wait":"⏳ 生徒はまだログインしていません","invited":"招待メールは {d} に送信済み","resend":"招待メールを再送","resent":"招待メールを再送しました","fail":"招待メールを送れませんでした。後でもう一度お試しください","share":"リンクを共有","copied":"招待文とリンクをコピーしました。LINE に貼り付けて送ってください","shareMsg":"{n} さん、こんにちは！{c} コーチの学習記録システム TPCoach です。スキル評価・上達グラフ・次回レッスンの重点が見られます。\nこのメールアドレスでログインしてください（Google またはメールのログインリンク）：{e}\n（LINE から開く場合は Safari または Chrome で開いてください）"},"en":{"sent":"Invitation sent to {e}","joined":"✅ Student signed in on {d}","wait":"⏳ Student hasn't signed in yet","invited":"Invitation sent on {d}","resend":"Resend invitation","resent":"Invitation resent","fail":"Couldn't send the invitation. Please try again later","share":"Share link","copied":"Invitation text and link copied. Paste it into LINE to send","shareMsg":"Hi {n}! This is {c}'s coaching log, TPCoach. You can see your skill ratings, progress curve and next-lesson focus.\nPlease sign in with this email (Google or an email sign-in link): {e}\n(If you open it from LINE, switch to Safari or Chrome.)"}};
 function iv(){return IVUI[lang]||IVUI.zh}
 function shortDate(t){const d=new Date(t);return isNaN(d)?"":`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
 let ivNote=null;
@@ -1494,6 +1494,10 @@ function makeDb(){return{collection(path){return{
     onSnapshot(cb,err){return onSnapshot(r,d=>cb(wrapDoc(d)),err)}}}}}}}
 function stopAll(){stopPending();unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];if(msgUnsub){try{msgUnsub()}catch(e){}}msgUnsub=null;msgFor=null;msgs=[];msgsReady=false;if(playUnsub){try{playUnsub()}catch(e){}}playUnsub=null;playFor=null;plays=[];tabFor=null;students=[];currentId=null;loaded=false;render.lastId=null}
 const inLine=/\bLine\//i.test(navigator.userAgent);
+const EMUI={zh:{or:"沒有 Google 帳號？用 Email 登入",ph:"你的 Email",send:"寄登入連結",sending:"寄送中…",sent:"已寄出登入連結到 {e}。請到信箱點信裡的連結就會登入（找不到請看垃圾郵件）。",bad:"Email 格式不正確",ask:"請輸入你申請登入連結時用的 Email",fail:"登入連結無效或已過期，請重新寄一次。"},
+  en:{or:"No Google account? Sign in with email",ph:"Your email",send:"Email me a sign-in link",sending:"Sending…",sent:"We sent a sign-in link to {e}. Open it from your inbox to sign in (check spam if you can't find it).",bad:"Check the email address",ask:"Enter the email you used to request the sign-in link",fail:"This sign-in link is invalid or has expired. Please request a new one."},
+  ja:{or:"Google アカウントがない場合は Email でログイン",ph:"メールアドレス",send:"ログインリンクを送信",sending:"送信中…",sent:"{e} にログインリンクを送りました。メールのリンクを開くとログインできます（見つからない場合は迷惑メールを確認してください）。",bad:"メールアドレスを確認してください",ask:"ログインリンクを申請したメールアドレスを入力してください",fail:"ログインリンクが無効か期限切れです。もう一度送信してください。"}};
+function em(){return EMUI[lang]||EMUI.zh}
 function showLogin(err){
   view="login";
   const ext=location.href.split("#")[0]+(location.search?"&":"?")+"openExternalBrowser=1";
@@ -1502,7 +1506,22 @@ function showLogin(err){
     ${inLine?`<p class="warn-t" style="margin:0">${T.lineWarn}</p><a class="linebtn" href="${esc(ext)}">${T.openExternal}</a>`
       :`<button type="button" class="primary gbtn" id="b-signin">${T.signInBtn}</button>`}
     ${err?`<p class="warn-t" style="margin:0">${esc(err)}</p>`:""}
+    <form id="f-emlink" class="emlink" style="display:grid;gap:8px;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)">
+      <p class="muted" style="margin:0;font-size:14px">${em().or}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="i-emlink" type="email" inputmode="email" autocomplete="email" placeholder="${em().ph}" required style="flex:1 1 180px;min-width:0"><button type="submit" id="b-emlink">${em().send}</button></div>
+      <p class="muted" id="m-emlink" role="status" style="margin:0;font-size:14px"></p>
+    </form>
   </div>`;
+  document.getElementById("f-emlink")?.addEventListener("submit",async e=>{e.preventDefault();
+    const v=document.getElementById("i-emlink").value.trim().toLowerCase(),m=document.getElementById("m-emlink"),b=document.getElementById("b-emlink");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent=em().bad;return}
+    b.disabled=true;m.textContent=em().sending;
+    try{auth.languageCode=lang==="zh"?"zh-TW":lang;
+      await sendSignInLinkToEmail(auth,v,{url:location.origin+location.pathname,handleCodeInApp:true});
+      try{localStorage.setItem("emailForSignIn",v)}catch(_){}
+      m.textContent=em().sent.replace("{e}",v)}
+    catch(err){m.textContent=T.signInFail+(err&&err.code||err.message)}
+    finally{b.disabled=false}});
   document.getElementById("b-signin")?.addEventListener("click",async()=>{
     const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
     try{await signInWithPopup(auth,p)}
@@ -1537,6 +1556,10 @@ function start(){
   if(!FIREBASE_CONFIG.apiKey){view="setup";msg(T.setupNeeded);return}
   const fa=initializeApp(FIREBASE_CONFIG);auth=getAuth(fa);fs=getFirestore(fa);db=makeDb();
   getRedirectResult(auth).catch(e=>showLogin(T.signInFail+(e.code||e.message)));
+  if(isSignInWithEmailLink(auth,location.href)){let e="";try{e=localStorage.getItem("emailForSignIn")||""}catch(_){}
+    if(!e)e=(window.prompt(em().ask)||"").trim().toLowerCase();
+    const clean=()=>history.replaceState(null,"",location.pathname+location.hash);
+    if(e)signInWithEmailLink(auth,e,location.href).then(()=>{try{localStorage.removeItem("emailForSignIn")}catch(_){}clean()}).catch(()=>{clean();showLogin(em().fail)});else clean()}
   const coaches=COACH_EMAILS.map(x=>x.toLowerCase());
   onAuthStateChanged(auth,user=>{
     stopAll();
