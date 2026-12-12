@@ -1101,21 +1101,21 @@ const OPUI={
   note:"心得／備註",notePh:"例：對手一直打我反手，第三拍吊太高",save:"儲存球敘",saved:"已儲存球敘",none:"還沒有球敘紀錄。打完一場就記下來，教練會依照你常輸的地方安排下次上課。",
   del:"刪除",wl:(w,l)=>`${w} 勝 ${l} 敗`,recent:n=>`最近 ${n} 場`,insight:"球敘常輸",insightNone:"最近沒有輸球原因紀錄",toPrep:"帶入改進重點",added:"已帶入改進重點",
   cnote:"教練回饋",cnotePh:"給學員的建議",cnoteSave:"儲存回饋",by:{student:"學員記錄",coach:"教練記錄"},vs:"vs",with:"搭檔",playPill:"球敘常輸",prepPre:"球敘常輸：",
-  needScore:"請填比分",fail:"儲存失敗，請稍後再試",
+  needScore:"請填比分",fail:"儲存失敗，請稍後再試",ue:"我方非受迫性失誤（可不填）",ueHint:"自己打出界、下網、發球失誤等，不是被對手逼出來的失分",uePh:"例：4",ueS:"失誤",ueAvg:a=>`平均失誤 ${a} 分／場`,
   tags:{serve:"發球失誤",return:"接發球太淺",third:"第三拍被攻擊",transition:"過渡區被抓",dink:"丁克失誤／沒耐心",reset:"擋不住快球",attack:"加速時機不對",choice:"選球錯誤",unforced:"非受迫失誤多",mental:"關鍵分緊張",team:"站位／搭檔配合",fitness:"體能／步伐跟不上"}},
  en:{title:"Open Play Log",add:"Add a game",date:"Date",fmt:"Format",dbl:"Doubles",sgl:"Singles",partner:"Partner",opp:"Opponents",oppPh:"e.g. Alex, Sam",
   score:n=>`Score (${n} : them)`,scoreMe:"Us",win:"Won",loss:"Lost",result:"Result",lost:"Where the points were lost",lostHint:"Tick these when you lose — your coach plans the next lesson around them",
   note:"Notes",notePh:"e.g. they kept attacking my backhand; third shots too high",save:"Save game",saved:"Game saved",none:"No games yet. Log each Open Play game and your coach will plan lessons around where you lose points.",
   del:"Delete",wl:(w,l)=>`${w}W ${l}L`,recent:n=>`last ${n} games`,insight:"Often lost on",insightNone:"No loss reasons logged recently",toPrep:"Add to focus points",added:"Added to focus points",
   cnote:"Coach feedback",cnotePh:"Advice for the student",cnoteSave:"Save feedback",by:{student:"Logged by student",coach:"Logged by coach"},vs:"vs",with:"with",playPill:"Open Play",prepPre:"From Open Play: ",
-  needScore:"Enter the score",fail:"Couldn't save. Please try again",
+  needScore:"Enter the score",fail:"Couldn't save. Please try again",ue:"Our unforced errors (optional)",ueHint:"Points lost to our own mistakes — out, into the net, missed serves — not forced by the opponent",uePh:"e.g. 4",ueS:"UE",ueAvg:a=>`avg ${a} UE / game`,
   tags:{serve:"Serve errors",return:"Short returns",third:"Third shot attacked",transition:"Caught in transition",dink:"Dink errors / impatience",reset:"Couldn't reset hard balls",attack:"Bad speed-up timing",choice:"Poor shot selection",unforced:"Too many unforced errors",mental:"Nerves on big points",team:"Positioning / teamwork",fitness:"Fitness / footwork"}},
  ja:{title:"オープンプレー記録",add:"試合を追加",date:"日付",fmt:"形式",dbl:"ダブルス",sgl:"シングルス",partner:"パートナー",opp:"対戦相手",oppPh:"例：田中、佐藤",
   score:n=>`スコア（${n} : 相手）`,scoreMe:"自分",win:"勝ち",loss:"負け",result:"結果",lost:"負けた原因（複数可）",lostHint:"負けた時にチェック。コーチが次のレッスンに反映します",
   note:"メモ",notePh:"例：バックばかり狙われた、3球目が高い",save:"試合を保存",saved:"保存しました",none:"まだ記録がありません。試合ごとに記録すると、コーチが負けパターンに合わせてレッスンを組みます。",
   del:"削除",wl:(w,l)=>`${w}勝 ${l}敗`,recent:n=>`直近 ${n} 試合`,insight:"よく負ける原因",insightNone:"最近の負け原因の記録はありません",toPrep:"改善ポイントに追加",added:"改善ポイントに追加しました",
   cnote:"コーチのコメント",cnotePh:"生徒へのアドバイス",cnoteSave:"コメントを保存",by:{student:"生徒が記録",coach:"コーチが記録"},vs:"vs",with:"ペア",playPill:"オープンプレー",prepPre:"オープンプレー：",
-  needScore:"スコアを入力してください",fail:"保存できませんでした",
+  needScore:"スコアを入力してください",fail:"保存できませんでした",ue:"自分たちの凡ミス（任意）",ueHint:"アウト・ネット・サーブミスなど、相手に崩されずに失った点",uePh:"例：4",ueS:"凡ミス",ueAvg:a=>`平均凡ミス ${a} 点／試合`,
   tags:{serve:"サーブミス",return:"リターンが浅い",third:"3球目を攻められる",transition:"トランジションで捕まる",dink:"ディンクミス／我慢できない",reset:"速い球をリセットできない",attack:"スピードアップのタイミング",choice:"ショット選択ミス",unforced:"凡ミスが多い",mental:"大事な場面で緊張",team:"ポジション／連携",fitness:"体力／フットワーク"}}};
 function op(){return OPUI[lang]||OPUI.zh}
 let plays=[],playFor=null,playUnsub=null;
@@ -1123,17 +1123,17 @@ function watchPlays(id){if(playFor===id||!db)return;if(playUnsub)playUnsub();pla
   playUnsub=db.collection(`students/${id}/plays`).onSnapshot(sn=>{plays=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.t||"").localeCompare(String(a.t||"")));render()},()=>{plays=[]})}
 function playStats(n){const r=plays.slice(0,n||10),w=r.filter(p=>p.res==="W").length,l=r.filter(p=>p.res==="L").length,c={};
   r.filter(p=>p.res==="L").forEach(p=>(p.lost||[]).forEach(k=>{if(LOSS_KEYS.includes(k))c[k]=(c[k]||0)+1}));
-  return {n:r.length,w,l,top:Object.entries(c).sort((a,b)=>b[1]-a[1]||LOSS_KEYS.indexOf(a[0])-LOSS_KEYS.indexOf(b[0]))}}
+  const ue=r.filter(p=>typeof p.ue==="number");return {n:r.length,w,l,ue:ue.length?Math.round(ue.reduce((a,p)=>a+p.ue,0)/ue.length*10)/10:null,top:Object.entries(c).sort((a,b)=>b[1]-a[1]||LOSS_KEYS.indexOf(a[0])-LOSS_KEYS.indexOf(b[0]))}}
 function playSkills(){return playStats(10).top.filter(([k,c])=>c>=2&&LOSS_SKILL[k]).map(([k])=>LOSS_SKILL[k])}
 function playInsight(withBtn){const u=op(),st=playStats(10);if(!st.n)return "";
-  return `<div class="play-ins"><div class="play-ins-h"><b>${u.insight}</b><span class="muted">${u.recent(st.n)} · ${u.wl(st.w,st.l)}</span></div>
+  return `<div class="play-ins"><div class="play-ins-h"><b>${u.insight}</b><span class="muted">${u.recent(st.n)} · ${u.wl(st.w,st.l)}${st.ue!==null?` · ${u.ueAvg(st.ue)}`:""}</span></div>
     ${st.top.length?`<div class="chips">${st.top.slice(0,4).map(([k,c])=>`<span class="pill lose">${esc(u.tags[k])} ×${c}</span>`).join("")}</div>`:`<p class="muted" style="margin:0">${u.insightNone}</p>`}
     ${withBtn&&canEdit&&st.top.length?`<div class="actions"><button type="button" id="b-play-prep">${u.toPrep}</button><span class="msg" id="m-play-prep"></span></div>`:""}</div>`}
 function playList(s){const u=op();
   if(!plays.length)return `<p class="muted" style="margin:0">${u.none}</p>`;
   return `<ul class="play-list">${plays.map(p=>{const mine=canEdit||p.by==="student";
     return `<li class="play-item ${p.res==="W"?"win":"lose"}">
-      <div class="play-top"><span class="play-res">${p.res==="W"?u.win:u.loss}</span><span class="play-score">${+p.me||0} : ${+p.them||0}</span><span class="muted play-date">${esc(p.date||"")} · ${p.fmt==="s"?u.sgl:u.dbl}</span></div>
+      <div class="play-top"><span class="play-res">${p.res==="W"?u.win:u.loss}</span><span class="play-score">${+p.me||0} : ${+p.them||0}</span><span class="muted play-date">${esc(p.date||"")} · ${p.fmt==="s"?u.sgl:u.dbl}${typeof p.ue==="number"?` · ${u.ueS} ${p.ue}`:""}</span></div>
       <p class="play-who">${p.partner?`<span class="muted">${u.with}</span> ${esc(p.partner)} `:""}${p.opp?`<span class="muted">${u.vs}</span> ${esc(p.opp)}`:""}</p>
       ${(p.lost||[]).length?`<div class="chips">${p.lost.filter(k=>u.tags[k]).map(k=>`<span class="pill lose">${esc(u.tags[k])}</span>`).join("")}</div>`:""}
       ${p.note?`<p class="play-note">${tx(s,p.note)}</p>`:""}
@@ -1153,6 +1153,7 @@ function playForm(s){const u=op(),d=new Date(),today=`${d.getFullYear()}-${pad2(
     <div class="field" style="grid-column:1/-1">${u.score(canEdit?esc(s.name||u.scoreMe):u.scoreMe)}
       <div class="play-sc"><input type="number" id="pl-me" min="0" max="30" inputmode="numeric" aria-label="${u.scoreMe}"><span>:</span><input type="number" id="pl-them" min="0" max="30" inputmode="numeric" aria-label="${u.opp}">
         <div class="seg" role="group" aria-label="${u.result}"><button type="button" data-res="W" aria-pressed="false">${u.win}</button><button type="button" data-res="L" aria-pressed="false">${u.loss}</button></div><input type="hidden" id="pl-res"></div></div>
+    <label class="field" style="grid-column:1/-1">${u.ue}<input type="number" id="pl-ue" min="0" max="30" inputmode="numeric" placeholder="${u.uePh}" style="max-width:120px"><span class="muted" style="font-size:12px;font-weight:400">${u.ueHint}</span></label>
     <fieldset class="field play-lost" style="grid-column:1/-1"><legend>${u.lost}</legend><p class="muted" style="margin:0 0 6px;font-size:12px">${u.lostHint}</p>
       <div class="chips">${LOSS_KEYS.map(k=>`<button type="button" class="chip" data-lost="${k}" aria-pressed="false">${esc(u.tags[k])}</button>`).join("")}</div><input type="hidden" id="pl-lost"></fieldset>
     <label class="field" style="grid-column:1/-1">${u.note}<textarea id="pl-note" class="grow" rows="3" maxlength="300" placeholder="${u.notePh}"></textarea></label>
@@ -1175,9 +1176,9 @@ function playBind(s){
       const clamp=v=>Math.max(0,Math.min(30,parseInt(v)||0));
       const p={date:val("pl-date")||localNow().slice(0,10),fmt:val("pl-fmt")==="s"?"s":"d",partner:val("pl-fmt")==="s"?"":val("pl-partner").trim().slice(0,40),opp:val("pl-opp").trim().slice(0,80),
         me:clamp(me.value),them:clamp(th.value),res:res.value==="W"?"W":"L",lost:res.value==="L"?(lost.value||"").split(",").filter(k=>LOSS_KEYS.includes(k)).slice(0,6):[],
-        note:val("pl-note").trim().slice(0,300),by:canEdit?"coach":"student",t:new Date().toISOString()};
+        note:val("pl-note").trim().slice(0,300),by:canEdit?"coach":"student",t:new Date().toISOString()};if(val("pl-ue")!=="")p.ue=clamp(val("pl-ue"));
       try{await db.collection(`students/${s.id}/plays`).doc().set(p);
-        ["pl-partner","pl-opp","pl-me","pl-them","pl-res","pl-lost","pl-note"].forEach(id=>{dirty.delete(id);const el=document.getElementById(id);if(el)el.value=""});sync();flash("m-play",u.saved);
+        ["pl-partner","pl-opp","pl-me","pl-them","pl-res","pl-lost","pl-note","pl-ue"].forEach(id=>{dirty.delete(id);const el=document.getElementById(id);if(el)el.value=""});sync();flash("m-play",u.saved);
 }
       catch(e){alertBox(u.fail+(e&&e.message?"："+e.message:""))}});
   }
@@ -1233,11 +1234,16 @@ function rowsCard(s){
 const LGUI={zh:{on:"加入 TPC 教學日誌",hint:"預設勾選：這堂課會同步到雲端 Ryan-Pickleball_Individual_Log.xlsx。不是 TPC 的課就取消勾選。",tag:"未加入教學日誌"},en:{on:"Add to the TPC teaching log",hint:"Checked by default: this lesson syncs to Ryan-Pickleball_Individual_Log.xlsx in Drive. Uncheck it for non-TPC lessons.",tag:"Not in teaching log"},ja:{on:"TPC 指導日誌に追加",hint:"初期設定でオン：このレッスンはドライブの Ryan-Pickleball_Individual_Log.xlsx に同期されます。TPC 以外のレッスンはオフにしてください。",tag:"指導日誌に未追加"}};
 function lg(){return LGUI[lang]||LGUI.zh}
 const logOn=s=>canEdit&&/^https:/.test(NOTIFY_URL)&&!!s&&(!s.coach||s.coach===ownerEmail());
+const QIUI={zh:{t:"常用測驗（點一下帶入）",items:[["第三拍 drop","底線 drop 10 球，落進廚房幾球"],["重置","在過渡區被攻擊 10 球，擋回廚房幾球"],["上網成功","10 個發球局，兩人都站上廚房線幾次"],["丁克斜線","斜線丁克 10 球，不失誤、不被攻擊幾球"]]},
+  en:{t:"Common tests (tap to fill)",items:[["Third-shot drop","10 baseline drops — how many land in the kitchen"],["Reset","10 attacks in the transition zone — how many blocked back into the kitchen"],["Get to the net","10 serving games — how many times both players reach the kitchen line"],["Cross-court dink","10 cross-court dinks — how many without an error or being attacked"]]},
+  ja:{t:"よく使うテスト（タップで入力）",items:[["3球目ドロップ","ベースラインから10球、キッチンに入った数"],["リセット","トランジションで10球攻撃され、キッチンに返せた数"],["ネットへ前進","サーブ側10ゲームで、2人ともキッチンラインに着けた回数"],["クロスディンク","クロスディンク10球、ミス・攻撃されずに打てた数"]]}};
+function qiU(){return QIUI[lang]||QIUI.zh}
 function recCard(s){
   return `<details class="card" id="ed-rec"><summary>${T.addRec}</summary>
     <form id="f-rec" class="grid">
       <label class="field" style="grid-column:1/-1">${T.date}${dtFields("r-date",localNow(),true)}</label>
       <label class="field" style="grid-column:span 2">${T.item}<input id="r-item" placeholder="${T.itemPh}" required></label>
+      <div class="field qi" style="grid-column:1/-1"><span class="muted" style="font-size:12px">${qiU().t}</span><div class="chips">${qiU().items.map(([n,h])=>`<button type="button" class="chip" data-qi="${esc(n)}" title="${esc(h)}">${esc(n)}</button>`).join("")}</div><span class="muted" id="qi-h" style="font-size:12px"></span></div>
       <label class="field">${T.beforeN}<input id="r-before" type="number" min="0" max="10" required></label>
       <label class="field">${T.afterN}<input id="r-after" type="number" min="0" max="10" required></label>
       <label class="field" style="grid-column:1/-1">${T.noteF}<input id="r-note" placeholder="${T.notePh}"></label>
@@ -1479,6 +1485,7 @@ function bind(){
     if(await save(s.id,d)){clean(fBasic);flash("m-basic",T.saved);
       if(isNew){const ok=await sendInvite({...s,email:em},em);ivNote={sid:s.id,t:Date.now(),text:ok?iv().sent.replace("{e}",em):iv().fail};render()}}
   })});
+  document.querySelectorAll("[data-qi]").forEach(b=>b.addEventListener("click",()=>{const i=document.getElementById("r-item");if(!i)return;i.value=b.dataset.qi;dirty.add("r-item");const h=document.getElementById("qi-h");if(h)h.textContent=b.title}));
   ["b-share","b-share2"].forEach(bid=>document.getElementById(bid)?.addEventListener("click",async()=>{const u=iv(),url=location.origin+location.pathname+"?openExternalBrowser=1";
     const text=u.shareMsg.replace("{n}",s.name||"").replace("{c}",String(me&&me.name||"").trim()||"").replace("{e}",s.email||"").replace(/^ +| {2,}/g," ").trim();
     if(navigator.share){try{await navigator.share({title:"TPCoach",text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
